@@ -1,0 +1,206 @@
+/* =====================================================================
+   SAKINDU STORE — iOS "Liquid Glass" theme layer
+   Loaded AFTER style.css / shell.css on every page, so it only restyles; no logic is touched.
+   Remove the <link> to this file to go back to the old look.
+   ===================================================================== */
+:root{
+  /* iOS system colours */
+  --ios-blue:#0a84ff; --ios-cyan:#64d2ff; --ios-indigo:#5e5ce6; --ios-purple:#bf5af2;
+  --ios-pink:#ff375f; --ios-orange:#ff9f0a; --ios-yellow:#ffd60a; --ios-green:#30d158; --ios-red:#ff453a;
+
+  --bg-deep:#04050d;
+  --bg-panel:rgba(255,255,255,.09);
+  --bg-panel-2:rgba(255,255,255,.13);
+  --cyan:var(--ios-cyan); --violet:var(--ios-indigo); --gold:var(--ios-yellow);
+  --red:var(--ios-red); --green:var(--ios-green);
+  --text:#fff; --muted:rgba(235,235,245,.62);
+  --line:rgba(255,255,255,.16);
+
+  /* glass recipe */
+  --lg-fill:linear-gradient(135deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 45%,rgba(255,255,255,.12) 100%);
+  --lg-fill-soft:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  --lg-blur:blur(16px) saturate(160%);
+  --lg-shadow-lite:inset 0 1px 0 rgba(255,255,255,.32),0 6px 18px rgba(0,0,0,.22);
+  --lg-border:1px solid rgba(255,255,255,.20);
+  --lg-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.14),0 10px 34px rgba(0,0,0,.32);
+  --lg-ease:cubic-bezier(.22,1,.36,1);
+
+  /* Shell Topup palette -> same glass look */
+  --sh-bg:#04050d; --sh-panel:rgba(255,255,255,.09); --sh-card:rgba(255,255,255,.10);
+  --sh-line:rgba(255,255,255,.16); --sh-text:#fff; --sh-muted:rgba(235,235,245,.62);
+  --sh-blue:#0a84ff; --sh-cyan:#64d2ff; --sh-gold:#ffd60a;
+}
+
+html{-webkit-tap-highlight-color:transparent;}
+body,button,input,select,textarea{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Noto Sans Sinhala","Poppins",system-ui,sans-serif !important;
+}
+body{letter-spacing:-.01em;background:#04050d;}
+h1,h2,h3,.logo,.hero-mini h1{letter-spacing:-.025em;}
+
+/* ---------- Living wallpaper (blurred colour orbs behind all glass) ---------- */
+body::before,body.shell::before{
+  content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 34% at 14% 18%,rgba(10,132,255,.55),transparent 70%),
+    radial-gradient(34% 30% at 88% 12%,rgba(191,90,242,.45),transparent 70%),
+    radial-gradient(40% 34% at 78% 82%,rgba(255,55,95,.34),transparent 70%),
+    radial-gradient(36% 32% at 20% 86%,rgba(48,209,88,.26),transparent 70%),
+    radial-gradient(30% 26% at 52% 48%,rgba(100,210,255,.22),transparent 70%);
+}
+
+/* ---------- Glass surfaces ---------- */
+header,.sh-header,.sidebar,.sh-drawer,
+.game-card,.pkg-card,.region-card,.premium-card,.offer-card,.catalog-card,.rare-card,.pin-card,.verify-card,.stat-card,
+.wl-card,.wl-method,.wl-balance,.wl-box,.wl-howto,.wl-coin-banner,.wl-opt,.wl-time,
+.pf-menu,.pf-head,.pf-tier-row,.pf-ref-stats,.pv-card,.pi-section,.order-row,.receipt-rows,.rc-rows,.feature,.login-box,
+.modal,.region-modal,.sh-modal,.sh-panel,.sh-prod,.sh-order,.sh-checkout-in,.sh-player,.rs-hero,.rm-card,.lb-row,
+.wallet-card,.wallet-balance-block,.hdr-wallets > *,.event-banner,.upload-box,.policy-wrap,.chk-steps,.pay-method,.pay-w,.saved-chip,.saved-uids,
+.admin-table,.game-search{
+  background:var(--lg-fill) !important;
+  border:var(--lg-border) !important;
+  box-shadow:var(--lg-shadow-lite) !important;
+  color:var(--text);
+}
+/* the blur (expensive) is kept ONLY on the few big surfaces that float above the page */
+header,.sh-header,.sidebar,.sh-drawer,.modal,.region-modal,.sh-modal,.up-bar{
+  -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
+  box-shadow:var(--lg-shadow) !important;
+}
+/* long lists: the browser skips painting cards that are off-screen */
+.game-card{content-visibility:auto;contain-intrinsic-size:auto 230px;}
+header,.sh-header{
+  margin:10px 12px 0;top:10px;border-radius:28px;
+  padding-top:12px;padding-bottom:12px;
+  border-bottom:var(--lg-border) !important;
+}
+.sidebar,.sh-drawer{border-radius:0 28px 28px 0;}
+footer,.sh-footer{
+  background:var(--lg-fill-soft) !important;
+  border-top:var(--lg-border) !important;border-radius:32px 32px 0 0;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35);
+}
+.modal,.region-modal,.sh-modal{border-radius:30px !important;}
+.game-card,.pkg-card,.region-card,.premium-card,.offer-card,.catalog-card,.rare-card,.sh-prod,.pf-head,.wl-card,.wl-balance{border-radius:24px !important;}
+.modal-overlay,.region-overlay,.sh-modal-ov{background:rgba(0,0,0,.5) !important;}
+.sidebar-overlay,.sh-drawer-overlay{background:rgba(0,0,0,.4) !important;}
+.store-lock-overlay{background:rgba(4,5,13,.88) !important;}
+
+/* card images keep their own rounding */
+.game-card img,.pkg-card img,.catalog-card img,.offer-card img{border-radius:18px;}
+.game-card,.pkg-card,.wl-method,.offer-card,.catalog-card,.sh-prod{transition:transform .3s var(--lg-ease);}
+@media (hover:hover){
+  .game-card:hover,.pkg-card:hover,.offer-card:hover,.catalog-card:hover,.sh-prod:hover{transform:translateY(-3px);}
+}
+.game-card:active,.pkg-card:active,.wl-method:active,.offer-card:active,.catalog-card:active,.sh-prod:active{transform:scale(.97) !important;}
+.pkg-card.selected,.pkg-card.active,.pkg-card.on,.wl-opt.on,.pay-method.on,.pay-method.active{
+  background:linear-gradient(135deg,rgba(10,132,255,.45),rgba(100,210,255,.16)) !important;
+  border-color:rgba(100,210,255,.8) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 0 0 3px rgba(10,132,255,.28),0 12px 34px rgba(10,132,255,.3) !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn,.sh-btn,.sh-signin,.wl-submit,.wl-cancel,.wl-back,.wl-now,.wl-chip,.mini-btn,.pf-redeem,button.btn{
+  border-radius:999px !important;font-weight:700;letter-spacing:-.005em;
+  transition:transform .25s var(--lg-ease);
+}
+.btn:active,.sh-btn:active,.sh-signin:active,.wl-submit:active,.wl-cancel:active,.wl-back:active,.mini-btn:active{transform:scale(.95);}
+.btn-primary,.sh-btn,.sh-signin,.wl-submit,.pf-redeem,.admin-tab.active,.wl-chip.on{
+  color:#fff !important;border:1px solid rgba(255,255,255,.35) !important;
+  background:linear-gradient(180deg,#52acff 0%,#0a84ff 55%,#0a6fe0 100%) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,40,120,.35),0 10px 26px rgba(10,132,255,.45) !important;
+  text-shadow:0 1px 1px rgba(0,30,90,.35);
+}
+.btn-primary:hover,.wl-submit:hover,.sh-btn:hover{transform:translateY(-1px);}
+.btn-ghost,.wl-cancel,.wl-back,.wl-now,.wl-chip,.mini-btn,.hamburger,.sh-burger{
+  background:var(--lg-fill-soft) !important;color:var(--text) !important;
+  border:var(--lg-border) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+}
+.btn-ghost:hover,.wl-cancel:hover,.mini-btn:hover{border-color:rgba(255,255,255,.45) !important;color:#fff !important;}
+.mini-btn.del{color:#ff8a80 !important;border-color:rgba(255,69,58,.55) !important;}
+.mini-btn.done{color:#7dffa0 !important;border-color:rgba(48,209,88,.55) !important;}
+.mini-btn.save{color:#8fe3ff !important;border-color:rgba(100,210,255,.55) !important;}
+.btn-primary:disabled,.wl-submit:disabled,.btn:disabled{opacity:.5;filter:saturate(.6);}
+.wa-float{
+  background:linear-gradient(180deg,#5eea85,#30d158 60%,#1fb446) !important;border:1px solid rgba(255,255,255,.4) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 10px 28px rgba(48,209,88,.45) !important;
+}
+
+/* ---------- Inputs (iOS inset glass fields) ---------- */
+input,select,textarea,.wl-input,.wl-sel,.wl-amount,.sh-input,.game-search input{
+  background:rgba(255,255,255,.08) !important;color:#fff !important;
+  border:1px solid rgba(255,255,255,.18) !important;border-radius:16px !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.08);
+  transition:border-color .2s,box-shadow .2s;
+}
+.wl-amount input,.wl-amount{background:transparent !important;box-shadow:none;}
+.wl-amount{background:rgba(255,255,255,.08) !important;box-shadow:inset 0 2px 6px rgba(0,0,0,.28);}
+.wl-amount input{border:0 !important;backdrop-filter:none;-webkit-backdrop-filter:none;}
+input:focus,select:focus,textarea:focus,.wl-input:focus{
+  outline:none;border-color:rgba(100,210,255,.85) !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.25),0 0 0 4px rgba(10,132,255,.3) !important;background:rgba(255,255,255,.12) !important;
+}
+input::placeholder,textarea::placeholder{color:rgba(235,235,245,.38);}
+input[type=file]{padding:10px 14px !important;}
+input[type=file]::file-selector-button{
+  margin-right:12px;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;color:#fff;font-weight:700;
+  background:linear-gradient(180deg,#52acff,#0a84ff);box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+select option{background:#1c1c2e;color:#fff;}
+input[type=checkbox],input[type=radio]{accent-color:var(--ios-blue);}
+
+/* ---------- Tabs / segmented controls ---------- */
+.cat-tab,.admin-tab,.pf-tabs button,.wl-tabs button,.wl-ampm button,.sh-switch button{
+  border-radius:999px !important;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14) !important;
+  transition:background .2s,border-color .2s;
+}
+.cat-tab.active,.cat-tab.on,.pf-tabs button.on,.pf-tabs button.active,.wl-tabs button.on,.wl-ampm button.on,.sh-switch button.on{
+  background:linear-gradient(180deg,#52acff,#0a84ff) !important;color:#fff !important;border-color:rgba(255,255,255,.4) !important;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),0 6px 18px rgba(10,132,255,.4);
+}
+.wl-tabs,.pf-tabs,.wl-ampm,.sh-switch{border-radius:999px !important;padding:4px;}
+
+/* ---------- Wallet page tuning ---------- */
+.wl-balance{
+  background:linear-gradient(135deg,rgba(10,132,255,.55),rgba(94,92,230,.38) 55%,rgba(191,90,242,.32)) !important;
+}
+.wl-bal-pill{background:rgba(255,255,255,.2) !important;border:1px solid rgba(255,255,255,.3);}
+.wl-method.ez{background:linear-gradient(135deg,rgba(255,69,58,.30),rgba(255,255,255,.06)) !important;}
+.wl-method.bank{background:linear-gradient(135deg,rgba(255,159,10,.30),rgba(255,255,255,.06)) !important;}
+.wl-method.redeem{background:linear-gradient(135deg,rgba(191,90,242,.32),rgba(255,255,255,.06)) !important;}
+.wl-method.refcode{background:linear-gradient(135deg,rgba(48,209,88,.30),rgba(255,255,255,.06)) !important;}
+.wl-arrow{background:rgba(255,255,255,.16) !important;}
+.wl-logo.big{border-radius:22px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 8px 20px rgba(0,0,0,.3);}
+.wl-title h1 span,.hero-mini h1 span{background:linear-gradient(90deg,#64d2ff,#bf5af2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
+
+/* ---------- Header logo, nav, misc ---------- */
+.logo{background:linear-gradient(90deg,#fff,#64d2ff 60%,#bf5af2);-webkit-background-clip:text;background-clip:text;}
+nav.desktop-nav a{border-radius:999px;padding:7px 14px;margin-left:6px;}
+nav.desktop-nav a:hover{background:rgba(255,255,255,.14);color:#fff;}
+.admin-table{border-radius:20px;overflow:hidden;border-collapse:separate;border-spacing:0;}
+.admin-table th{color:rgba(235,235,245,.7);background:rgba(255,255,255,.06);}
+.admin-table th,.admin-table td{border-bottom:1px solid rgba(255,255,255,.1) !important;}
+.verify-status.ok,.verify-status.success{color:#7dffa0;}
+.verify-status.err,.verify-status.error{color:#ff8a80;}
+.up-bar{background:var(--lg-fill) !important;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);border:var(--lg-border) !important;border-radius:999px !important;}
+.game-status-pill,.stock-badge,.rc-pill,.svc-badge,.rare-tag,.pill{border-radius:999px;}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px;}
+::-webkit-scrollbar-track{background:transparent;}
+::selection{background:rgba(10,132,255,.55);}
+
+/* ---------- Mobile: slightly smaller floating header ---------- */
+@media (max-width:640px){
+  header,.sh-header{margin:8px 8px 0;top:8px;border-radius:24px;}
+  .modal,.region-modal,.sh-modal{border-radius:26px !important;}
+}
+
+/* ---------- Accessibility / fallbacks ---------- */
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto !important;} }
+@media (prefers-reduced-transparency:reduce){
+  header,.sh-header,.sidebar,.sh-drawer,.game-card,.pkg-card,.wl-card,.wl-method,.modal,.region-modal,.sh-modal,.sh-panel,footer{
+    background:#161a2e !important;-webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header,.sh-header,.sidebar,.sh-drawer,.game-card,.pkg-card,.wl-card,.wl-method,.modal,.region-modal,.sh-modal,.sh-panel,footer{background:rgba(24,28,52,.92) !important;}
+}

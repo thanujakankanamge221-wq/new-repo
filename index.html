@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SakinduStore | Sri Lanka's Fastest Game Top-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="liquid-glass.css">
+<script src="images.js" defer></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b18">
+<meta property="og:image" content="logo.jpg">
+
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<meta name="description" content="Sakindu Topup — Easy &amp; secure gaming currency. Free Fire diamonds and game top-ups in Sri Lanka.">
+<meta property="og:title" content="Sakindu Topup — Easy &amp; Secure Gaming Currency">
+<meta property="og:description" content="Free Fire diamonds and game top-ups in Sri Lanka.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.sakindu.store/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Sakindu Topup","url":"https://www.sakindu.store/","logo":"https://www.sakindu.store/logo-mark.png","image":"https://www.sakindu.store/logo.jpg"},{"@type":"WebSite","name":"Sakindu Topup","url":"https://www.sakindu.store/"}]}</script>
+</head>
+<body>
+
+<header>
+  <div class="logo">Sakindu<span>Store</span></div>
+  <nav class="desktop-nav">
+    <a href="#games">Games</a>
+    <a href="wallet.html">Wallet</a>
+    <a href="spin.html">🎡 Spin</a>
+    <a href="#orders">Orders</a>
+    <a href="#reviews">Reviews</a>
+    <a href="premium.html">Other Service</a>
+    <a href="games.html">All Games</a>
+    <a href="account-store.html">Accounts</a>
+    <a href="#" onclick="openAuth('login');return false;" id="navAuthLink">Login</a>
+  </nav>
+  <button class="hamburger" onclick="openSidebar()"><span></span><span></span><span></span></button>
+</header>
+
+<div class="store-lock-overlay" id="storeLockOverlay">
+  <div class="lock-ic">🛠️</div>
+  <h1>Admin Maintenancing Website</h1>
+  <p>We are currently performing scheduled maintenance on SakinduStore. The site will be back online shortly. Thank you for your patience.</p>
+  <a href="https://wa.me/94760627795" target="_blank" class="btn btn-primary">Contact us on WhatsApp</a>
+</div>
+
+<div class="announce-strip" id="announceStrip"></div>
+<div class="ad-banner-strip" id="adBannerStrip"></div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="logo">Sakindu<span>Store</span></div>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="sidebar-item active" href="index.html"><span class="ic">🏠</span> Home</a>
+  <a class="sidebar-item" href="#games" onclick="closeSidebar()"><span class="ic">🎮</span> Games</a>
+  <a class="sidebar-item" href="wallet.html"><span class="ic">💼</span> Wallet</a>
+  <a class="sidebar-item" href="spin.html"><span class="ic">🎡</span> Spin Wheel</a>
+  <a class="sidebar-item" href="#orders" onclick="closeSidebar()"><span class="ic">🕓</span> Orders</a>
+  <a class="sidebar-item" href="wallet.html"><span class="ic">🎁</span> Redeem Code</a>
+  <a class="sidebar-item" href="#orders" onclick="closeSidebar()"><span class="ic">🔍</span> Track Order</a>
+  <a class="sidebar-item" href="account-store.html"><span class="ic">🎮</span> Account Store</a>
+  <a class="sidebar-item" href="https://wa.me/94760627795" target="_blank"><span class="ic">❓</span> Help Center</a>
+  <a class="sidebar-item" href="https://wa.me/94760627795" target="_blank"><span class="ic">🎧</span> Contact Us</a>
+  <a class="sidebar-item" href="#" onclick="closeSidebar();openAuth('login');return false;" id="sidebarAuthLink"><span class="ic">👤</span> Login / Profile</a>
+  <div class="sidebar-logout" id="sidebarLogout" style="display:none;" onclick="logoutUser()"><span>⏻</span> Logout</div>
+</div>
+
+<section class="hero-mini">
+  <h1>Diamonds, delivered <span style="color:var(--cyan);">instantly.</span></h1>
+  <p>ඔබේ favourite game එක තෝරන්න, UID එක verify කරන්න, seconds ගාණකින් top-up එක ලබාගන්න.</p>
+</section>
+
+<!-- GAMES CATALOG -->
+<section id="eventSection" style="display:none;">
+  <div class="event-banner">
+    <img id="eventImage" alt="Upcoming Event">
+    <div class="event-banner-body">
+      <div class="event-banner-tag">🗓️ UPCOMING EVENT</div>
+      <div class="event-banner-name" id="eventName"></div>
+      <div class="event-banner-date" id="eventDate"></div>
+    </div>
+  </div>
+</section>
+
+<section id="offersSection" style="display:none;">
+  <h2 class="section-title">🎁 SPECIAL OFFERS</h2>
+  <p class="section-sub">සීමිත කාලයකට පමණයි — මිස් කරගන්න එපා!</p>
+  <div class="offer-grid" id="offersGrid"></div>
+</section>
+
+<section id="games">
+  <h2 class="section-title">🎮 Select Your Game</h2>
+  <p class="section-sub">Instant 1-click game top-up in Sri Lanka</p>
+  <div class="game-grid" id="gamesGrid"></div>
+  <div style="text-align:center;margin-top:20px;">
+    <a href="games.html" class="btn btn-ghost">සියලු Games බලන්න →</a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="ic">👥</div><div class="num">10,000+</div><div class="lbl">HAPPY CUSTOMERS</div></div>
+    <div class="stat-item"><div class="ic">✅</div><div class="num">99.9%</div><div class="lbl">SUCCESS RATE</div></div>
+    <div class="stat-item"><div class="ic">⚡</div><div class="num">1,000+</div><div class="lbl">DAILY TOP-UPS</div></div>
+    <div class="stat-item"><div class="ic">⏱️</div><div class="num">2s</div><div class="lbl">AVG. DELIVERY TIME</div></div>
+  </div>
+</section>
+
+<!-- WALLET CTA -->
+<section id="wallet">
+  <h2 class="section-title">💼 My Wallet</h2>
+  <p class="section-sub">Balance එක, recharge methods, redeem codes — සියල්ල එකම තැනක</p>
+  <div style="text-align:center;">
+    <a href="wallet.html" class="btn btn-primary">💼 Wallet එකට යන්න</a>
+  </div>
+</section>
+
+<!-- ORDER HISTORY -->
+<section id="orders">
+  <h2 class="section-title">🕓 Order History</h2>
+  <p class="section-sub">ඔබේ පසුගිය orders</p>
+  <div class="order-list" id="orderList"></div>
+</section>
+
+<!-- OTHER SERVICE PREVIEW -->
+<section id="premium-preview">
+  <h2 class="section-title">✨ Other Service</h2>
+  <p class="section-sub">Game top-ups වලට අමතරව දැන් ලබාගත හැකි services</p>
+  <div class="premium-grid">
+    <div class="premium-card" onclick="location.href='ff-player-info.html'">
+      <div class="ic">🔍</div><h3>Free Fire Player Info</h3><p>UID එකෙන් account එකේ විස්තර ඔක්කොම</p>
+    </div>
+    <div class="premium-card" onclick="location.href='ff-account-value.html'">
+      <div class="ic">💰</div><h3>Free Fire Account Value</h3><p>ඔබේ account එකේ Value එක බලන්න</p>
+    </div>
+    <div class="premium-card" onclick="location.href='rare-uid.html'">
+      <div class="ic">💎</div><h3>Rare UID</h3><p>දුර්ලභ Free Fire UID අංක — මිලදී ගත්තාම ඔබට පමණක් Sold Out</p>
+    </div>
+    <div class="premium-card" onclick="location.href='reseller.html'">
+      <div class="ic">🤝</div><h3>Reseller Program</h3><p>Access Key (Rs. 500 / දින 30) අරන් Sakindu Coins වලින් Top-up කරන්න</p>
+    </div>
+    <div class="premium-card" onclick="location.href='shell-pins.html'">
+      <div class="ic">🐚</div><h3>Shell Redeem Pins</h3><p>Shell Topup සඳහා Shells ලබාගන්න Redeem Pins</p>
+    </div>
+    <div class="premium-card" onclick="location.href='event-banners.html'">
+      <div class="ic">🖼️</div><h3>Event Banner</h3><p>Custom banners & promo graphics</p>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:26px;">
+    <a href="premium.html" class="btn btn-ghost">සියලුම services බලන්න →</a>
+  </div>
+</section>
+
+<section id="why">
+  <h2 class="section-title">ඇයි SakinduStore?</h2>
+  <p class="section-sub">Sri Lanka පුරාම gamers 1000+ ක් විශ්වාස කරන store එක</p>
+  <div class="features">
+    <div class="feature"><div class="ic">⚡</div><h3>Instant Delivery</h3><p>Order confirm උනාට පස්සේ minutes කිහිපයකින් diamonds ඔබේ account එකට.</p></div>
+    <div class="feature"><div class="ic">🔒</div><h3>Secure Payments</h3><p>Bank Transfer, Ez Cash, Wallet Balance — safe සහ trusted payment options.</p></div>
+    <div class="feature"><div class="ic">🎧</div><h3>24/7 Support</h3><p>ප්‍රශ්නයක් තියෙනවා නම් WhatsApp හරහා direct අපිට කතා කරන්න.</p></div>
+    <div class="feature"><div class="ic">💰</div><h3>Best LKR Rates</h3><p>Market එකේ තියෙන cheapest rates වලින් Free Fire Diamonds.</p></div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<!-- ACCOUNT STORE PREVIEW -->
+<section id="accounts-preview">
+  <h2 class="section-title">🎮 Account Store</h2>
+  <p class="section-sub">Game accounts for sale</p>
+  <div class="catalog-grid" id="accountsGridHome"></div>
+  <div style="text-align:center;margin-top:24px;"><a href="account-store.html" class="btn btn-ghost">සියලු Accounts බලන්න →</a></div>
+</section>
+
+<!-- TOP SPENDER LEADERBOARD -->
+<section id="leaderboard">
+  <h2 class="section-title">🏆 Top Spenders</h2>
+  <p class="section-sub">වැඩිපුරම Topup කරපු members ලා — Login කරලා top-up කරලා ඔබේ නමත් මෙතනට එකතු කරගන්න!</p>
+  <div class="leaderboard-list" id="leaderboardList"></div>
+</section>
+
+<section id="reviews">
+  <h2 class="section-title">⭐ Customer Reviews</h2>
+  <p class="section-sub">Real feedback from our gamers community</p>
+  <div class="review-actions" style="margin-bottom:26px;">
+    <button class="btn btn-primary" onclick="openReviewModal()">✏️ Write a Review</button>
+  </div>
+  <div class="review-scroll" id="reviewScroll"></div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="logo">Sakindu<span>Store</span></div>
+    <div class="footer-tagline">#1 GAMING PLATFORM SL</div>
+    <p class="footer-desc">ශ්‍රී ලංකාවේ වේගවත්ම සහ විශ්වාසදායකම Game Top-Up සේවාව. 100% ක්ෂණික (Instant Delivery) සහ සුරක්ෂිත ගෙවීම් පද්ධතිය.</p>
+    <div class="footer-social">
+      <a href="https://wa.me/94760627795" target="_blank">💬</a>
+      <a href="#" target="_blank">✈️</a>
+      <a href="#" target="_blank">▶️</a>
+      <a href="#" target="_blank">🎵</a>
+      <a href="#" target="_blank">📘</a>
+    </div>
+  </div>
+
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">› Home</a></li>
+        <li><a href="#games">› Games Top-Up</a></li>
+        <li><a href="wallet.html">› Wallet Deposit</a></li>
+        <li><a href="wallet.html">› Redeem Code</a></li>
+        <li><a href="#orders">› Track Order</a></li>
+        <li><a href="#reviews">› Customer Reviews</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal &amp; Policies</h4>
+      <ul>
+        <li><a href="terms.html">📄 Terms &amp; Conditions</a></li>
+        <li><a href="privacy.html">🔒 Privacy Policy</a></li>
+        <li><a href="refund-policy.html" class="highlight">↩️ Refund &amp; Cancellation Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Support</h4>
+      <div class="footer-support-item">📞 076 062 7795</div>
+      <div class="footer-support-item">💬 +94 76 062 7795</div>
+      <div class="footer-support-item">✉️ sakindustore@gmail.com</div>
+      <a href="https://wa.me/94760627795" target="_blank" class="footer-contact-btn">🎧 Contact Us Page</a>
+    </div>
+  </div>
+
+  <p class="footer-disclaimer"><strong>Disclaimer:</strong> Sakindu Topup is an independent third-party digital service provider and is not affiliated with, endorsed by, or sponsored by any game developers or publishers. All product names, logos, and brands are property of their respective owners.</p>
+  <div class="footer-bottom">
+    <div>&copy; 2026 SakinduStore. All rights reserved.</div>
+    <div style="margin-top:8px;">Developed By <a href="developer.html" class="footer-dev-link">Sakindu Daham</a></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/94760627795" target="_blank" class="wa-float">💬</a>
+
+<!-- MAINTAINING MODAL -->
+<div class="modal-overlay" id="maintainOverlay">
+  <div class="modal">
+    <button class="close-x" onclick="closeMaintaining()">✕</button>
+    <div class="modal-msg-ic">🛠️</div>
+    <h3 style="text-align:center;" id="maintainTitle">Under Maintenance</h3>
+    <p class="modal-msg-text" style="margin-top:14px;">මේ feature එක දැනට maintenance කටයුතු සඳහා තාවකාලිකව අක්‍රීයයි. ඉක්මනින්ම නැවත ලබා දෙන්න වැඩ කරමින් සිටිනවා.</p>
+    <a href="https://wa.me/94760627795" target="_blank" class="btn btn-primary btn-block" style="margin-top:20px;">WhatsApp හරහා අසන්න</a>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="reviewOverlay">
+  <div class="modal">
+    <button class="close-x" onclick="closeReviewModal()">✕</button>
+    <h3>✏️ Write a Review</h3>
+    <p class="modal-sub">ඔබේ experience එක අනිත් gamers ලා එක්ක share කරන්න</p>
+    <div class="star-picker" id="starPicker"></div>
+    <input type="text" id="reviewName" placeholder="ඔබේ නම">
+    <input type="text" id="reviewLoc" placeholder="City (e.g. Colombo, Sri Lanka)">
+    <textarea id="reviewText" placeholder="ඔබේ review එක මෙතන type කරන්න..."></textarea>
+    <button class="btn btn-primary btn-block" onclick="submitReview()">Submit Review</button>
+    <div id="reviewMsg" class="verify-status"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js" defer></script>
+<script src="firebase-init.js" defer></script>
+<script src="db.js" defer></script>
+<script>const GAMES_HOME_LIMIT = 10;</script>
+<script src="app.js" defer></script>
+</body>
+</html>
