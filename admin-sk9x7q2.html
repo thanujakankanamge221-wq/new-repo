@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | SakinduStore</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="liquid-glass.css">
+<style>
+  .admin-wrap{max-width:1100px;margin:0 auto;padding:40px 5%;}
+  .admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;}
+  .admin-tab{padding:10px 18px;border-radius:10px;border:1px solid var(--line);cursor:pointer;font-weight:700;color:var(--muted);}
+  .admin-tab.active{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#050818;border-color:transparent;}
+  .admin-panel-section{display:none;}
+  .admin-panel-section.active{display:block;}
+  .admin-table{width:100%;border-collapse:collapse;margin-top:16px;}
+  .admin-table th,.admin-table td{padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem;}
+  .admin-table th{color:var(--cyan);font-family:'Poppins','Noto Sans Sinhala',sans-serif;font-size:.72rem;letter-spacing:.5px;}
+  .admin-table input{background:var(--bg-deep);border:1px solid var(--line);color:var(--text);
+    padding:7px 10px;border-radius:8px;width:100px;font-family:'Poppins','Noto Sans Sinhala',sans-serif;}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:30px;}
+  .stat-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;}
+  .stat-card .num{font-family:'Poppins','Noto Sans Sinhala',sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold);}
+  .stat-card .lbl{color:var(--muted);font-size:.82rem;margin-top:4px;}
+  .mini-btn{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;font-size:.8rem;margin-right:6px;}
+  .mini-btn.done{border-color:var(--green);color:var(--green);}
+  .mini-btn.del{border-color:var(--red);color:var(--red);}
+  .mini-btn.save{border-color:var(--cyan);color:var(--cyan);}
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .login-box{background:var(--bg-panel);border:1px solid var(--line);border-radius:20px;padding:36px;max-width:380px;width:100%;}
+  .login-box input{width:100%;padding:13px 16px;margin-bottom:14px;border-radius:10px;
+    background:var(--bg-deep);border:1px solid var(--line);color:var(--text);font-family:'Poppins','Noto Sans Sinhala',sans-serif;font-size:1rem;}
+  .add-code-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;}
+  .add-code-row input{flex:1;min-width:140px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);
+    padding:11px 14px;border-radius:10px;font-family:'Poppins','Noto Sans Sinhala',sans-serif;}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b18">
+<meta property="og:image" content="logo.jpg">
+
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+  <div class="login-box">
+    <h2 style="margin-bottom:6px;">🔒 Admin Access</h2>
+    <p style="color:var(--muted);margin-bottom:16px;font-size:.9rem;">SakinduStore Management Panel</p>
+    <button class="btn-google" style="margin-top:6px;" onclick="adminLogin()"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg> Sign in with Google</button>
+    <p style="color:var(--muted);font-size:.74rem;margin-top:12px;line-height:1.5;">Admin Google account එකෙන් පමණක් Login වෙන්න පුළුවන්.</p>
+    <div id="adminMsg" class="verify-status" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<div id="dashboard" style="display:none;">
+  <header>
+    <div class="logo">Sakindu<span>Admin</span></div>
+    <button class="btn btn-ghost btn-sm" onclick="adminLogout()">Logout</button>
+  </header>
+
+  <div class="admin-wrap">
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num" id="statOrders">0</div><div class="lbl">Total Orders</div></div>
+      <div class="stat-card"><div class="num" id="statPending">0</div><div class="lbl">Processing</div></div>
+      <div class="stat-card"><div class="num" id="statRevenue">0</div><div class="lbl">Revenue (Rs.)</div></div>
+      <div class="stat-card"><div class="num" id="statUsers">0</div><div class="lbl">Registered Users</div></div>
+    </div>
+
+    <div class="admin-tabs">
+      <div class="admin-tab active" onclick="switchAdminTab('orders', this)">📦 Orders</div>
+      <div class="admin-tab" onclick="switchAdminTab('games', this)">🎮 Games</div>
+      <div class="admin-tab" onclick="switchAdminTab('walletreqs', this)">💵 Wallet Requests</div>
+      <div class="admin-tab" onclick="switchAdminTab('wallets', this)">💼 Wallet Recharge</div>
+      <div class="admin-tab" onclick="switchAdminTab('analytics', this)">📈 Analytics</div>
+      <div class="admin-tab" onclick="switchAdminTab('ffpackages', this)">🔥 FF Region Packages</div>
+      <div class="admin-tab" onclick="switchAdminTab('shellpins', this)">🐚 Shell Pins</div>
+      <div class="admin-tab" onclick="switchAdminTab('shellorders', this)">🐚 Shell Orders</div>
+      <div class="admin-tab" onclick="switchAdminTab('shellproducts', this)">🐚 Shell Products</div>
+      <div class="admin-tab" onclick="switchAdminTab('shellusers', this)">🐚 Shell Users</div>
+      <div class="admin-tab" onclick="switchAdminTab('databases', this)">🗄 Databases</div>
+      <div class="admin-tab" onclick="switchAdminTab('codes', this)">🎁 Redeem Codes</div>
+      <div class="admin-tab" onclick="switchAdminTab('prices', this)">💰 FF Package Prices</div>
+      <div class="admin-tab" onclick="switchAdminTab('users', this)">👥 Users</div>
+      <div class="admin-tab" onclick="switchAdminTab('reviews', this)">⭐ Reviews</div>
+      <div class="admin-tab" onclick="switchAdminTab('offers', this)">🎁 Special Offers</div>
+      <div class="admin-tab" onclick="switchAdminTab('apitest', this)">🔎 API Test</div>
+      <div class="admin-tab" onclick="switchAdminTab('rareuid', this)">💎 Rare UIDs</div>
+      <div class="admin-tab" onclick="switchAdminTab('reseller', this)">🤝 Reseller</div>
+      <div class="admin-tab" onclick="switchAdminTab('spin', this)">🎡 Spin Wheel</div>
+      <div class="admin-tab" onclick="switchAdminTab('store', this)">🏪 Store Status</div>
+      <div class="admin-tab" onclick="switchAdminTab('announce', this)">📢 Announcement</div>
+      <div class="admin-tab" onclick="switchAdminTab('event', this)">🗓️ Upcoming Event</div>
+      <div class="admin-tab" onclick="switchAdminTab('accounts', this)">🎮 Accounts</div>
+      <div class="admin-tab" onclick="switchAdminTab('banners', this)">📢 Ad Banners</div>
+      <div class="admin-tab" onclick="switchAdminTab('eventbanners', this)">🖼️ Event Banners</div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="admin-panel-section active" id="tab-orders">
+      <div class="add-code-row">
+        <input type="text" id="orderSearch" placeholder="🔍 Search by UID or Player name" oninput="renderOrdersTable()">
+        <button class="btn btn-ghost" onclick="exportOrdersCSV()">⬇️ Export CSV</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>UID</th><th>Player</th><th>Package</th><th>Amount</th><th>Payment</th><th>Receipt</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+
+    <!-- GAMES CRUD -->
+    <div class="admin-panel-section" id="tab-games">
+      <h3 style="margin-bottom:14px;">➕ Add New Game</h3>
+      <div class="add-code-row">
+        <input type="text" id="newGameName" placeholder="Game Name">
+        <input type="text" id="newGameDesc" placeholder="Short Description (optional)">
+        <input type="text" id="newGameRegion" placeholder="Region (e.g. Global, 9 Regions, Malaysia)">
+        <select id="newGameStatus" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;">
+          <option value="coming-soon">Coming Soon</option>
+          <option value="active">Active</option>
+        </select>
+      </div>
+      <div class="add-code-row">
+        <select id="newGameFieldType" onchange="toggleNewGameDualLabels()" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;">
+          <option value="uid">Player ID / UID (single field)</option>
+          <option value="dual">Dual ID (e.g. User ID + Zone ID)</option>
+          <option value="email">Email Address</option>
+        </select>
+      </div>
+      <div class="add-code-row" id="newGameDualLabelsRow" style="display:none;">
+        <input type="text" id="newGameField1Label" placeholder="Field 1 Label (e.g. User ID)">
+        <input type="text" id="newGameField2Label" placeholder="Field 2 Label (e.g. Zone ID)">
+      </div>
+      <div id="newGameSlots"></div>
+      <div class="add-code-row">
+        <input type="file" id="newGameImage" accept="image/*" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;">
+        <label style="display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem;white-space:nowrap;">
+          <input type="checkbox" id="newGameHidden"> Hide from Games page (Premium Service only)
+        </label>
+      </div>
+      <div class="add-code-row">
+        <button class="btn btn-primary" onclick="addGame()">Add Game</button>
+        <button class="btn btn-ghost" onclick="syncNewDefaultGames()">🔄 Sync New Games</button>
+        <button class="btn btn-ghost" onclick="resetGamesToDefault()">↺ Reset to Defaults</button>
+      </div>
+      <p style="color:var(--muted);font-size:.8rem;margin-top:6px;">ℹ️ "Sync New Games" — අලුත් update එකකින් code එකට add කරපු games (Rare UID වගේ) ඔබේ existing list එකට add කරනවා, දැනට ඇති games/packages වලට කිසිම හානියක් නැතුව. "Reset to Defaults" — ඔබේ list එක සම්පූර්ණයෙන්ම default state එකට reset කරනවා (custom changes ටික delete වේ) — careful!</p>
+      <table class="admin-table">
+        <thead><tr><th>Img</th><th>Name</th><th>Description</th><th>Status</th><th>Packages</th><th>Action</th></tr></thead>
+        <tbody id="gamesBody"></tbody>
+      </table>
+
+      <!-- PACKAGE EDITOR (shown when managing a game's packages) -->
+      <div id="gamePkgEditor" style="display:none;margin-top:26px;background:var(--bg-panel-2);border:1px solid var(--line);border-radius:14px;padding:20px;">
+        <h3 style="margin-bottom:6px;" id="gamePkgEditorTitle">Packages</h3>
+        <p style="color:var(--muted);font-size:.85rem;margin-bottom:14px;">මේ game එකේ packages list එක — Active කරන්න කලින් අඩුම ගානේ package එකක් add කරන්න ඕන.</p>
+        <div class="add-code-row">
+          <input type="text" id="newPkgLabel" placeholder="Package Label (e.g. 100 UC)">
+          <input type="number" id="newPkgPrice" placeholder="Price (Rs.)">
+        </div>
+        <div class="add-code-row">
+          <input type="file" id="newPkgImage" accept="image/*" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;" title="Package image (optional)">
+          <button class="btn btn-primary" onclick="addGamePackage()">➕ Add</button>
+          <button class="btn btn-ghost" onclick="closeGamePkgEditor()">✕ Close</button>
+        </div>
+        <table class="admin-table">
+          <thead><tr><th>Img</th><th>Label</th><th>Price</th><th>Action</th></tr></thead>
+          <tbody id="gamePkgBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- WALLET REQUESTS (customer-submitted, pending approval) -->
+    <div class="admin-panel-section" id="tab-walletreqs">
+      <p style="color:var(--muted);margin-bottom:14px;">Customers submit කරපු recharge requests — Approve කළාම ඒ amount එක instant Wallet එකට add වේ.</p>
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Phone</th><th>Amount</th><th>Method → Wallet</th><th>Receipt</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="walletReqsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- WALLET RECHARGE -->
+    <div class="admin-panel-section" id="tab-wallets">
+      <h3 style="margin-bottom:14px;">💼 Recharge a User's Wallet</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">User (phone/email) තෝරලා, amount එක දාලා, Credit කරන්න — ඒ user ගේ wallet balance එකට වහාම එකතු වේ.</p>
+      <div class="add-code-row">
+        <select id="rechargeUserSelect" style="flex:1;min-width:180px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;"></select>
+        <select id="rechargeWalletType" style="min-width:180px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;">
+          <option value="ez">💳 Wallet</option>
+          <option value="coins">🪙 Sakindu Coins</option>
+        </select>
+        <input type="number" id="rechargeAmount" placeholder="Amount (Rs.)">
+        <button class="btn btn-primary" onclick="rechargeWallet()">💰 Credit Wallet</button>
+        <button class="btn btn-ghost" onclick="deductWallet()">➖ Deduct Wallet</button>
+      </div>
+      <div id="rechargeMsg" class="verify-status" style="margin-bottom:20px;"></div>
+      <table class="admin-table">
+        <thead><tr><th>User</th><th>Phone / Key</th><th>Wallet</th><th>Sakindu Coins</th></tr></thead>
+        <tbody id="walletsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- SPECIAL OFFERS -->
+    <div class="admin-panel-section" id="tab-offers">
+      <h3 style="margin-bottom:10px;">🎁 Special Offers</h3>
+      <p style="color:var(--muted);margin-bottom:14px;font-size:.88rem;">Home page එකේ උඩින්ම පාට පාටින් highlight වෙන Offer cards. Offer එකක් (package එකක්) add කරන්න — click කළාම ඒ game එකේ පිටුවට යයි.</p>
+      <div class="add-code-row">
+        <input type="text" id="ofTitle" placeholder="Title (e.g. Weekly Membership + 100💎)" style="flex:2;min-width:220px;">
+        <input type="text" id="ofDesc" placeholder="Short description (optional)" style="flex:2;min-width:200px;">
+      </div>
+      <div class="add-code-row">
+        <input type="number" id="ofPrice" placeholder="Price (Rs.)" style="max-width:140px;">
+        <input type="number" id="ofOld" placeholder="Old price (optional)" style="max-width:170px;">
+        <input type="text" id="ofBadge" placeholder="Badge (HOT / NEW / -20%)" style="max-width:190px;">
+        <select id="ofColor" style="max-width:150px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px;">
+          <option value="sunset">🟠 Sunset</option><option value="ocean">🔵 Ocean</option><option value="purple">🟣 Purple</option><option value="green">🟢 Green</option><option value="gold">🟡 Gold</option><option value="pink">🌸 Pink</option><option value="fire">🔥 Fire</option><option value="aqua">💧 Aqua</option></select>
+      </div>
+      <div class="add-code-row">
+        <select id="ofGame" style="min-width:220px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px;"></select>
+        <select id="ofRegion" title="Free Fire offers: which server" style="max-width:190px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px;"></select>
+        <input type="text" id="ofUrl" placeholder="…හෝ custom link (https://…) — optional" style="flex:1;min-width:200px;">
+        <input type="file" id="ofImage" accept="image/*" title="Offer image" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;max-width:220px;">
+        <button class="btn btn-primary" onclick="addOffer()">➕ Add Offer</button>
+      </div>
+      <div id="ofMsg" class="verify-status" style="margin:8px 0 14px;"></div>
+      <table class="admin-table"><thead><tr><th>Img</th><th>Offer</th><th>Price</th><th>Badge</th><th>Goes to</th><th></th></tr></thead><tbody id="ofBody"></tbody></table>
+    </div>
+
+    <!-- API TEST -->
+    <div class="admin-panel-section" id="tab-apitest">
+      <h3 style="margin-bottom:10px;">🔎 Player-info API — endpoints &amp; test</h3>
+      <p style="color:var(--muted);margin-bottom:14px;font-size:.88rem;">UID verify / Player Info / Account Value වලට භාවිත කරන API endpoints. උඩ ඉඳන් පිළිවෙලට try කරයි — පළමුවැන්න වැඩ නැත්නම් ඊළඟ එක. <b>Full data</b> = සම්පූර්ණ account data දෙන API (Player Info / Value pages වලට ඕන); නැති එක nickname විතරක් දෙන backup එකක්. <code>{uid}</code> = UID එක වැටෙන තැන.</p>
+      <div id="apiEpList"></div>
+      <div class="add-code-row" style="margin-top:10px;">
+        <input type="text" id="apiEpName" placeholder="Name" style="max-width:150px;">
+        <input type="text" id="apiEpUrl" placeholder="https://your-api.vercel.app/nickname?uid={uid}" style="flex:1;min-width:260px;">
+        <label style="display:flex;align-items:center;gap:6px;font-size:.84rem;"><input type="checkbox" id="apiEpFull"> Full data</label>
+        <button class="btn btn-primary" onclick="addApiEndpoint()">➕ Add</button>
+      </div>
+      <div class="add-code-row" style="margin-top:8px;">
+        <button class="btn btn-primary" onclick="saveApiEndpoints()">💾 Save endpoints</button>
+        <button class="btn btn-ghost" onclick="resetApiEndpoints()">↺ Reset to default</button>
+        <span id="apiEpMsg" class="verify-status" style="margin-left:8px;"></span>
+      </div>
+
+      <h4 style="margin:26px 0 8px;">🧪 Test</h4>
+      <div class="add-code-row">
+        <input type="text" id="apiTestUid" inputmode="numeric" placeholder="Free Fire UID (e.g. 8674177274)" style="max-width:260px;">
+        <button class="btn btn-primary" id="apiTestBtn" onclick="runApiTest()">▶ Test all endpoints</button>
+      </div>
+      <div id="apiTestOut" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- RARE UIDs -->
+    <div class="admin-panel-section" id="tab-rareuid">
+      <h3 style="margin-bottom:10px;">💎 Rare UIDs</h3>
+      <p style="color:var(--muted);margin-bottom:14px;font-size:.88rem;">මෙතන add කරන UID ටික <b>rare-uid.html</b> එකේ customers ලට පෙනේ. එක් කෙනෙක් Buy කළාම ඒ UID එක ස්වයංක්‍රීයව <b>Sold Out</b> වේ. Admin Order එක Reject කළොත් Refund වී UID එක ආයෙත් Available වේ.</p>
+      <div class="add-code-row">
+        <input type="text" id="rareNewUid" inputmode="numeric" placeholder="UID (e.g. 1234567890)" style="flex:1;min-width:170px;">
+        <input type="number" id="rareNewPrice" placeholder="Price (Rs.)" style="max-width:150px;">
+        <input type="text" id="rareNewLabel" placeholder="Tag (optional, e.g. Repeating)" style="flex:1;min-width:170px;">
+        <button class="btn btn-primary" onclick="addRareUidAdmin()">➕ Add UID</button>
+      </div>
+      <details style="margin:10px 0 14px;"><summary style="cursor:pointer;color:var(--cyan);">📋 Bulk add (එක පේළියකට එකක්: <code>UID, Price, Tag</code>)</summary>
+        <textarea id="rareBulk" rows="5" placeholder="1234567890, 1500, Repeating&#10;9876543210, 2500" style="width:100%;margin-top:8px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;font-family:inherit;"></textarea>
+        <button class="btn btn-ghost" style="margin-top:8px;" onclick="bulkAddRareUid()">Add all</button></details>
+      <div id="rareAdminMsg" class="verify-status" style="margin-bottom:14px;"></div>
+      <table class="admin-table"><thead><tr><th>UID</th><th>Tag</th><th>Price</th><th>Status</th><th>Buyer</th><th></th></tr></thead><tbody id="rareAdminBody"></tbody></table>
+    </div>
+
+    <!-- RESELLER -->
+    <div class="admin-panel-section" id="tab-spin">
+      <h3 style="margin-bottom:6px;">🎡 Spin Wheel — Odds &amp; Winners</h3>
+      <p style="color:var(--muted);font-size:.86rem;margin-bottom:14px;">User කෙනෙක්ට පැය 24 කට 1 Spin. ජයග්‍රහණය Wallet එකට auto add වේ. <b>Weight</b> = chance (ලොකු නම් ලේසියෙන් එයි). <b>Min spins</b> = ඒ prize එක එන්න ඉස්සෙල්ලා user කරලා තියෙන්න ඕන Spin ගාන (100 / 150 ගොඩ කාලෙකට පස්සෙ එන්න).</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
+        <label><input type="checkbox" id="spEnabled"> Spin Wheel ON</label>
+        <label>Cooldown (hours) <input type="number" id="spCd" min="1" style="width:80px"></label>
+        <label>First users <input type="number" id="spFirstN" min="0" style="width:80px"></label>
+        <label>First prize Rs. <input type="number" id="spFirstP" min="0" style="width:90px"></label>
+        <label>Big-win gap (spins) <input type="number" id="spGap" min="0" style="width:90px"></label>
+      </div>
+      <table class="admin-table"><thead><tr><th>Prize (Rs.)</th><th>Weight</th><th>Min spins</th><th>Chance</th></tr></thead><tbody id="spPrizeBody"></tbody></table>
+      <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="saveSpinAdmin()">💾 Save</button>
+        <button class="mini-btn" onclick="resetSpinAdmin()">↺ Default odds</button>
+        <span id="spAdminMsg" class="verify-status"></span>
+      </div>
+      <div id="spFirstInfo" style="margin:16px 0 4px;color:var(--muted);font-size:.88rem;"></div>
+      <h3 style="margin:18px 0 4px;">🏆 Recent Winners</h3>
+      <table class="admin-table"><thead><tr><th>When</th><th>User</th><th>Won</th><th></th></tr></thead><tbody id="spWinBody"></tbody></table>
+    </div>
+
+    <div class="admin-panel-section" id="tab-reseller">
+      <h3 style="margin-bottom:10px;">🤝 Reseller Program</h3>
+      <p style="color:var(--muted);margin-bottom:14px;font-size:.88rem;">Customer Reseller Access Key එක Buy කරන්නේ Wallet එකෙන්. Key එක auto generate වෙලා අදාල customer ට පමණක් වලංගුයි. Reseller ලා Free Fire Top-ups Sakindu Coins (1 Coin = Rs. 1) වලින් ගන්නවා.</p>
+      <div class="add-code-row">
+        <input type="number" id="rsKeyPrice" placeholder="Key price (Rs.)" style="max-width:200px;">
+        <input type="number" id="rsKeyDays" placeholder="Valid days" style="max-width:160px;">
+        <button class="btn btn-primary" onclick="saveResellerSettings()">💾 Save</button>
+      </div>
+      <div id="rsAdminMsg" class="verify-status" style="margin:8px 0 18px;"></div>
+
+      <h4 style="margin:6px 0 8px;">📦 Reseller Free Fire Packages (Coins)</h4>
+      <div class="add-code-row">
+        <input type="text" id="rsPkgLabel" placeholder="Package name (e.g. 100 💎)" style="flex:1;min-width:180px;">
+        <input type="number" id="rsPkgCoins" placeholder="Price (Coins)" style="max-width:160px;">
+        <input type="file" id="rsPkgImage" accept="image/*" title="Package image (optional)" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;max-width:220px;">
+        <button class="btn btn-primary" onclick="addResellerPackage()">➕ Add Package</button>
+      </div>
+      <table class="admin-table" style="margin-bottom:24px;"><thead><tr><th>Img</th><th>Package</th><th>Coins</th><th></th></tr></thead><tbody id="rsPkgBody"></tbody></table>
+
+      <h4 style="margin:6px 0 8px;">🔑 Access Keys (sold)</h4>
+      <table class="admin-table"><thead><tr><th>Key</th><th>Customer</th><th>Paid</th><th>Created</th><th>Expires</th><th>Status</th></tr></thead><tbody id="rsKeysBody"></tbody></table>
+    </div>
+
+    <!-- STORE STATUS -->
+    <div class="admin-panel-section" id="tab-store">
+      <h3 style="margin-bottom:14px;">🏪 Store Status</h3>
+      <p style="color:var(--muted);margin-bottom:18px;">Store එක close කළාම, site එකේ "තාවකාලිකව වසා ඇත" banner එක පෙන්වයි සහ orders block වේ.</p>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:14px;">ℹ️ Store close කළාම customers ට site එක full-screen "Under Maintenance" message එකක් පෙන්වයි — Button එකෙන් manual විදිහට control කරන්න.</p>
+      <div id="storeStatusDisplay" style="font-weight:800;font-size:1.2rem;margin-bottom:16px;"></div>
+      <button class="btn btn-primary" onclick="toggleStoreStatus()" id="storeToggleBtn"></button>
+
+      <h3 style="margin:30px 0 8px;">🎨 Background colour</h3>
+      <div class="add-code-row"><select id="bgSelect" style="max-width:260px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px;">
+        <option value="navy">🔵 Navy Blue (Danukaya style)</option><option value="classic">🟣 Classic dark</option><option value="black">⚫ Pure black</option><option value="purple">🟪 Deep purple</option></select>
+        <button class="btn btn-primary" onclick="saveBg()">💾 Save</button><span id="bgMsg" class="verify-status" style="margin-left:8px;"></span></div>
+      <h3 style="margin:30px 0 8px;">💱 FF Account Value — USD → LKR rate</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px;">Account Value එක (API ගාණ × 2) LKR වලට හරවන්න භාවිත කරන rate එක. 1 USD = ? LKR</p>
+      <div class="add-code-row"><input type="number" id="usdLkrRate" placeholder="e.g. 300" style="max-width:180px;"><button class="btn btn-primary" onclick="saveUsdLkr()">💾 Save rate</button><span id="usdLkrMsg" class="verify-status" style="margin-left:10px;"></span></div>
+
+      <h3 style="margin:30px 0 8px;">🛠️ Tool Maintenance</h3>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:12px;">ON කළාම අදාල page එකට (gear + මිටිය/දෑකැත්ත) "Maintenance" screen එක පෙන්වයි. Store එක සම්පූර්ණයෙන් close වෙන්නේ නැහැ.</p>
+      <div id="toolMaintList" style="display:grid;gap:10px;max-width:520px;"></div>
+    </div>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="admin-panel-section" id="tab-announce">
+      <h3 style="margin-bottom:14px;">📢 Homepage Announcement Strip</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">Homepage එකේ උඩින්ම scroll වෙන්නේ නැති banner එකක් විදිහට පෙන්වයි. හිස්ව තියෙනවා නම් strip එක hidden වේ.</p>
+      <textarea id="announceInput" style="width:100%;min-height:80px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:10px;font-family:'Poppins','Noto Sans Sinhala',sans-serif;font-size:1rem;margin-bottom:14px;" placeholder="e.g. 🎉 This weekend only — extra 10% diamonds on all Monthly packages!"></textarea>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="saveAnnouncement()">💾 Save</button>
+        <button class="btn btn-ghost" onclick="clearAnnouncement()">🗑 Clear</button>
+      </div>
+    </div>
+
+    <!-- UPCOMING EVENT -->
+    <div class="admin-panel-section" id="tab-event">
+      <h3 style="margin-bottom:14px;">🗓️ Upcoming Event</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">Image, Event Name, Date දාලා Save කරන්න — Home page එකේ upper part එකේ පෙන්වයි. හිස් කළොත් section එක hidden වේ.</p>
+      <div id="eventPreviewBox" style="margin-bottom:16px;"></div>
+      <input type="file" id="eventImageInput" accept="image/*" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;margin-bottom:14px;width:100%;">
+      <input type="text" id="eventNameInput" placeholder="Event Name (e.g. Free Fire Anniversary Sale)" style="width:100%;padding:12px 14px;margin-bottom:14px;border-radius:10px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);font-family:'Poppins','Noto Sans Sinhala',sans-serif;">
+      <input type="text" id="eventDateInput" placeholder="Date (e.g. Oct 25 - Nov 2, 2026)" style="width:100%;padding:12px 14px;margin-bottom:14px;border-radius:10px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);font-family:'Poppins','Noto Sans Sinhala',sans-serif;">
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="saveUpcomingEvent()">💾 Save Event</button>
+        <button class="btn btn-ghost" onclick="clearUpcomingEventAdmin()">🗑 Clear Event</button>
+      </div>
+      <div id="eventSaveMsg" class="verify-status" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- ACCOUNT STORE -->
+    <div class="admin-panel-section" id="tab-accounts">
+      <h3 style="margin-bottom:14px;">➕ Add Account Listing</h3>
+      <div class="add-code-row">
+        <input type="text" id="newAcctTitle" placeholder="Title (e.g. FF Account - Level 65)">
+        <input type="number" id="newAcctPrice" placeholder="Price (Rs.)">
+      </div>
+      <div class="add-code-row">
+        <input type="text" id="newAcctDesc" placeholder="Description (rank, skins, items etc.)">
+      </div>
+      <div class="add-code-row">
+        <input type="file" id="newAcctImage" accept="image/*" multiple style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;" title="Up to 10 images">
+        <button class="btn btn-primary" onclick="addAccount()">Add Listing</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>Img</th><th>Title</th><th>Price</th><th>Action</th></tr></thead>
+        <tbody id="accountsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- AD BANNERS -->
+    <div class="admin-panel-section" id="tab-banners">
+      <h3 style="margin-bottom:14px;">➕ Add Ad Banner</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">Home page එකේ උඩින් scroll වෙන banner strip එකක් විදිහට පෙන්වයි — click කළාම redirect link එකට යනවා.</p>
+      <div class="add-code-row">
+        <input type="text" id="newBannerLink" placeholder="Redirect Link (https://...)">
+        <input type="file" id="newBannerImage" accept="image/*" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;">
+        <button class="btn btn-primary" onclick="addAdBanner()">Add Banner</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>Img</th><th>Link</th><th>Action</th></tr></thead>
+        <tbody id="bannersBody"></tbody>
+      </table>
+    </div>
+
+    <!-- EVENT BANNERS -->
+    <div class="admin-panel-section" id="tab-eventbanners">
+      <h3 style="margin-bottom:14px;">➕ Add Event Banner</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">Other Service → Event Banner page එකේ portfolio example එකක් විදිහට පෙන්වයි.</p>
+      <div class="add-code-row">
+        <input type="text" id="newEvtBannerName" placeholder="Event Name">
+        <input type="text" id="newEvtBannerDate" placeholder="Date (e.g. Dec 25, 2026)">
+      </div>
+      <div class="add-code-row">
+        <input type="file" id="newEvtBannerImage" accept="image/*" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;">
+        <button class="btn btn-primary" onclick="addEventBanner()">Add Banner</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>Img</th><th>Name</th><th>Date</th><th>Action</th></tr></thead>
+        <tbody id="eventBannersBody"></tbody>
+      </table>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div class="admin-panel-section" id="tab-analytics">
+      <div id="anCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:26px;"></div>
+      <h3 style="margin-bottom:12px;">📊 Last 14 days (Rs., rejected orders excluded)</h3>
+      <div id="anChart" style="display:flex;align-items:flex-end;gap:6px;height:190px;padding:10px 6px 0;border-bottom:1px solid var(--line);margin-bottom:6px;"></div>
+      <div id="anChartLabels" style="display:flex;gap:6px;color:var(--muted);font-size:.72rem;margin-bottom:28px;"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:26px;">
+        <div><h3 style="margin-bottom:10px;">🏆 Top packages</h3><table class="admin-table"><tbody id="anPackages"></tbody></table></div>
+        <div><h3 style="margin-bottom:10px;">👑 Top customers</h3><table class="admin-table"><tbody id="anCustomers"></tbody></table></div>
+        <div><h3 style="margin-bottom:10px;">💳 Payment methods</h3><table class="admin-table"><tbody id="anPayments"></tbody></table></div>
+      </div>
+      <button class="btn btn-primary" onclick="exportOrdersCsv()">⬇ Export all orders (CSV / Excel)</button>
+    </div>
+
+    <!-- FF REGION PACKAGES -->
+    <div class="admin-panel-section" id="tab-ffpackages">
+      <p style="color:var(--muted);margin-bottom:14px;line-height:1.6;">Free Fire page එකේ Region එක අනුව පෙන්වන Packages මෙතනින් Add / Edit / Delete කරන්න. <strong>🔥 50% Bonus</strong> වගේ region එකකට Package එකක්වත් නැත්නම් ඒක "COMING SOON". SG/MY/LK region එකට මෙතනින් දාන ඒවා පවතින packages වලට අමතරව පෙන්වනවා.</p>
+      <div class="add-code-row">
+        <select id="ffpRegion" onchange="renderFfPackages()" style="flex:1;min-width:200px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;"></select>
+      </div>
+      <h3 style="margin:14px 0 10px;">➕ Add package</h3>
+      <div class="add-code-row">
+        <input type="text" id="ffpCat" list="ffpCats" placeholder="Category (e.g. Diamonds)">
+        <datalist id="ffpCats"><option value="Top Selling"><option value="Diamonds"><option value="Level Up Pass"></datalist>
+        <input type="text" id="ffpLabel" placeholder="Package name (e.g. 100 💎 +50%)">
+        <input type="number" id="ffpPrice" placeholder="Price Rs.">
+        <input type="number" id="ffpOld" placeholder="Old price (optional)">
+        <input type="text" id="ffpBadge" placeholder="Badge (optional)">
+        <input type="file" id="ffpImage" accept="image/*" title="Package image (optional)" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;max-width:230px;">
+        <button class="btn btn-primary" onclick="addFfPackage()">➕ Add</button>
+      </div>
+      <div id="ffpMsg" class="verify-status" style="margin-bottom:16px;"></div>
+      <table class="admin-table">
+        <thead><tr><th>Img</th><th>Category</th><th>Package</th><th>Price</th><th>Old price</th><th>Badge</th><th>Action</th></tr></thead>
+        <tbody id="ffpBody"></tbody>
+      </table>
+    </div>
+
+    <!-- SHELL PINS -->
+    <div class="admin-panel-section" id="tab-shellpins">
+      <h3 style="margin-bottom:6px;">➕ Shell Pin Stock</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">Shells ගාන + විකුණන මිල + <b>Stock (කීයක් විකුණන්න ඕනද)</b> දාලා Add කරන්න. Customer <b>Buy</b> කරන හැම වෙලාවකම <code>SHELL-TOPUP-XXXX-XXXX-XXXX</code> code එකක් ඉබේම හැදිලා ඒ customer ට දෙනවා (Stock 1 කින් අඩු වේ). ඒ code එක Shell Topup එකේ Redeem කළාම Shells ලැබෙනවා.</p>
+      <div class="add-code-row">
+        <input type="number" id="pinShells" placeholder="Shells (e.g. 130)">
+        <input type="number" id="pinPrice" step="0.01" placeholder="Price Rs. (e.g. 766)">
+        <input type="number" id="pinQty" min="1" max="100000" placeholder="Stock (e.g. 50)">
+        <button class="btn btn-primary" onclick="addPinStock()">➕ Add Stock</button>
+      </div>
+      <div id="pinMsg" class="verify-status" style="margin-bottom:14px;"></div>
+      <table class="admin-table" style="margin-bottom:18px;">
+        <thead><tr><th>Shells</th><th>Price</th><th>Stock left</th><th>Action</th></tr></thead>
+        <tbody id="pinStockBody"></tbody>
+      </table>
+      <details style="margin-bottom:18px;"><summary style="cursor:pointer;color:var(--muted);">✍️ ඔයාගේම codes තියෙනවා නම් (optional) — Manual codes add කරන්න</summary>
+        <textarea id="pinCodes" placeholder="PIN-CODE-1&#10;PIN-CODE-2" style="width:100%;min-height:90px;margin-top:10px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:12px 14px;border-radius:10px;font-family:monospace;"></textarea>
+        <div class="add-code-row"><button class="btn btn-primary" onclick="addPins()">➕ Add Manual Pins (උඩ Shells / Price පාවිච්චි කරයි)</button></div>
+      </details>
+      <h3 style="margin:10px 0;">📊 Stock (Available)</h3>
+      <div id="pinStockSummary" style="margin-bottom:20px;color:var(--muted);"></div>
+      <div class="add-code-row">
+        <select id="pinFilter" onchange="renderPinsTable()" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;">
+          <option value="all">All pins</option><option value="available">Available</option><option value="reserved">Reserved (awaiting approval)</option><option value="sold">Sold (not redeemed)</option><option value="redeemed">Redeemed</option>
+        </select>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>Code</th><th>Shells</th><th>Price</th><th>Status</th><th>Buyer / Redeemed by</th><th>Action</th></tr></thead>
+        <tbody id="pinsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- SHELL ORDERS -->
+    <div class="admin-panel-section" id="tab-shellorders">
+      <p style="color:var(--muted);margin-bottom:14px;">Shell Topup orders (Shells වලින් ගෙවූ). Player ID එකට top-up කරලා Complete කරන්න. Reject කළොත් Shells customer ට refund වේ.</p>
+      <table class="admin-table">
+        <thead><tr><th>Date</th><th>User</th><th>Player UID</th><th>Items</th><th>Shells</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="shellOrdersBody"></tbody>
+      </table>
+    </div>
+
+    <!-- SHELL PRODUCTS (sold out toggles) -->
+    <div class="admin-panel-section" id="tab-shellproducts">
+      <p style="color:var(--muted);margin-bottom:14px;">Sold Out කළ products Shell Topup site එකේ "SOLD OUT" ලෙස පෙන්වයි, customers ට Buy කරන්න බැහැ.</p>
+      <table class="admin-table">
+        <thead><tr><th>Product</th><th>Shells</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="shellProductsBody"></tbody>
+      </table>
+    </div>
+
+    <!-- SHELL USERS -->
+    <div class="admin-panel-section" id="tab-shellusers">
+      <h3 style="margin-bottom:14px;">🐚 Adjust a Shell Topup user's Shells</h3>
+      <div class="add-code-row">
+        <select id="shellUserSelect" style="flex:1;min-width:200px;background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;"></select>
+        <input type="number" id="shellAdjustAmount" placeholder="Shells">
+        <button class="btn btn-primary" onclick="adjustShellUser(1)">➕ Add</button>
+        <button class="btn btn-ghost" onclick="adjustShellUser(-1)">➖ Deduct</button>
+      </div>
+      <div id="shellUserMsg" class="verify-status" style="margin-bottom:20px;"></div>
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Shells</th><th>Joined</th></tr></thead>
+        <tbody id="shellUsersBody"></tbody>
+      </table>
+    </div>
+
+    <!-- DATABASES -->
+    <div class="admin-panel-section" id="tab-databases">
+      <h3 style="margin-bottom:14px;">🗄 Connected Databases</h3>
+      <table class="admin-table">
+        <thead><tr><th>Database</th><th>Firebase project</th><th>Stores</th></tr></thead>
+        <tbody id="dbStatusBody"></tbody>
+      </table>
+      <h3 style="margin:28px 0 10px;">🚚 Move old images to the Images database</h3>
+      <p style="color:var(--muted);margin-bottom:14px;line-height:1.6;">කලින් main database එකේම save වෙලා තියෙන images (payment proofs, game/package images, banners, event image, account photos, profile pictures) Images database එකට මාරු කරනවා. Text data main database එකේම ඉතිරි වෙනවා. ආරක්ෂිතයි — නැවත run කළත් කමක් නැහැ. (අලුත් images ඉබේම Images database එකට යනවා.)</p>
+      <button class="btn btn-primary" id="migrateBtn" onclick="runImageMigration()">🚚 Move old images now</button>
+      <pre id="migrateLog" style="margin-top:16px;white-space:pre-wrap;color:var(--muted);font-size:.9rem;"></pre>
+    </div>
+
+    <!-- REDEEM CODES -->
+    <div class="admin-panel-section" id="tab-codes">
+      <h3 style="margin-bottom:14px;">➕ Add New Code</h3>
+      <p style="color:var(--muted);margin-bottom:14px;">🎁 Giveaway — user කෙනෙකුට දවසකට 1ක් විතරයි redeem කරන්න පුළුවන්. 🎟️ Normal — දවසකට 10ක් දක්වා redeem කරන්න පුළුවන්.</p>
+      <div class="add-code-row">
+        <input type="text" id="newCodeName" placeholder="CODE (e.g. SAKINDU50)">
+        <input type="number" id="newCodeValue" placeholder="Value (Rs.)">
+      </div>
+      <div class="add-code-row">
+        <select id="newCodeCategory" style="background:var(--bg-deep);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;">
+          <option value="normal">🎟️ Normal</option>
+          <option value="giveaway">🎁 Giveaway</option>
+        </select>
+        <input type="number" id="newCodeMaxUses" placeholder="Max Users (optional, up to 30)" max="30">
+        <button class="btn btn-primary" onclick="addCode()">Add Code</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>Code</th><th>Value</th><th>Category</th><th>Uses</th><th>Action</th></tr></thead>
+        <tbody id="codesBody"></tbody>
+      </table>
+    </div>
+
+    <!-- PACKAGE PRICES -->
+    <div class="admin-panel-section" id="tab-prices">
+      <p style="color:var(--muted);margin-bottom:10px;">Price වෙනස් කරලා "Save" click කරන්න — site එකේ වහාම update වේ.</p>
+      <table class="admin-table">
+        <thead><tr><th>Img</th><th>Category</th><th>Package</th><th>Default Price</th><th>Current Price</th><th>Action</th></tr></thead>
+        <tbody id="pricesBody"></tbody>
+      </table>
+    </div>
+
+    <!-- USERS -->
+    <div class="admin-panel-section" id="tab-users">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Phone</th></tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="admin-panel-section" id="tab-reviews">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Location</th><th>Stars</th><th>Review</th><th>Action</th></tr></thead>
+        <tbody id="reviewsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="db.js"></script>
+<script src="shell-data.js"></script>
+<script src="player-info.js"></script>
+<script src="app.js"></script>
+<script>
+  /* 2-step admin login: email + password, then the Google account below must confirm. Only this Google account is an admin.
+     (Set ADMIN_REQUIRE_GOOGLE = false only if Firebase -> Authentication -> Google is not enabled yet, otherwise you lock yourself out.) */
+  const ADMIN_GOOGLE_EMAIL = 'thanujakankanamge221@gmail.com';
+  const ADMIN_REQUIRE_GOOGLE = true;                     // Google is the ONLY way in (no password any more)
+
+  async function adminGoogleConfirm(){
+    const msg = document.getElementById('adminMsg');
+    try{
+      await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js');
+      const auth = firebase.auth();
+      const res = await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      const u = res.user;
+      if(!u || !u.emailVerified || String(u.email || '').toLowerCase() !== ADMIN_GOOGLE_EMAIL){
+        try{ await auth.signOut(); }catch(e){}
+        msg.textContent = '❌ මේ Google account එක Admin account එක නෙමෙයි (' + (u && u.email ? u.email : '') + ').'; return false;
+      }
+      return true;                                              // stay signed in so a page reload keeps the admin logged in
+    }catch(e){
+      const c = e && e.code;
+      msg.textContent = c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request' ? 'Google sign-in එක cancel කළා.'
+        : c === 'auth/unauthorized-domain' ? '❌ මේ domain එක Firebase → Authentication → Authorized domains වලට add කරලා නැහැ.'
+        : c === 'auth/operation-not-allowed' ? '❌ Firebase Console එකේ Google sign-in enable කරලා නැහැ.'
+        : c === 'auth/popup-blocked' ? '❌ Pop-up block වෙලා. Allow කරලා නැවත try කරන්න.' : '❌ Google sign-in අසාර්ථකයි: ' + ((e && e.message) || e);
+      return false;
+    }
+  }
+  async function adminLogin(){
+    const msg = document.getElementById('adminMsg');
+    msg.className = 'verify-status'; msg.textContent = 'Google වලට connect වෙනවා...';
+    if(!(await adminGoogleConfirm())) return;
+    msg.textContent = '';
+    sessionStorage.setItem('sakindu_admin_auth', '1');
+    showDashboard();
+  }
+  async function adminLogout(){
+    sessionStorage.removeItem('sakindu_admin_auth');
+    try{ if(window.firebase && firebase.auth) await firebase.auth().signOut(); }catch(e){}
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+  async function showDashboard(){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    await renderAll();
+  }
+
+  /* ---- Special Offers ---- */
+  let ofList = [];
+  async function renderOffersAdmin(){
+    try{ ofList = ((await fsGetConfig('offers', { list: [] })) || {}).list || []; }catch(e){ ofList = []; }
+    document.getElementById('ofGame').innerHTML = '<option value="">— Game එක තෝරන්න —</option><option value="*">🌐 හැම Game එකකම</option>' + gamesCache.map(g => `<option value="${g.slug}">${g.name}</option>`).join('');
+    document.getElementById('ofRegion').innerHTML = '<option value="SG/MY/LK">FF region: SG/MY/LK</option>' + FF_REGIONS.filter(r => r.value !== 'SG/MY/LK').map(r => `<option value="${r.value}">FF region: ${r.label}</option>`).join('');
+    document.getElementById('ofBody').innerHTML = ofList.map((o, i) => `<tr><td>${imgThumb(o.image)}</td><td><b>${o.title}</b>${o.desc ? '<br><small style="color:var(--muted);">' + o.desc + '</small>' : ''}${o.hidden ? ' <small style="color:#ffb84d;">(hidden)</small>' : ''}</td>
+      <td>${o.price ? fmtRs(o.price) : '-'}${o.old ? ' <s style="color:var(--muted);">' + fmtRs(o.old) + '</s>' : ''}</td><td>${o.badge || '-'}</td><td>${o.url || (o.gameSlug === '*' ? '🌐 All games' : o.gameSlug) || '-'}${o.gameSlug === 'free-fire' ? '<br><small>' + (o.region || 'SG/MY/LK') + '</small>' : ''}</td>
+      <td><button class="mini-btn" onclick="moveOffer(${i}, -1)">↑</button> <button class="mini-btn" onclick="moveOffer(${i}, 1)">↓</button>
+        <button class="mini-btn done" onclick="setOfferImage(${i})">🖼</button> <button class="mini-btn" onclick="toggleOffer(${i})">${o.hidden ? '👁 Show' : '🙈 Hide'}</button> <button class="mini-btn del" onclick="removeOffer(${i})">🗑</button></td></tr>`).join('')
+      || '<tr><td colspan="6" style="color:var(--muted);text-align:center;">No offers yet.</td></tr>';
+  }
+  async function saveOffers(){ await fsSetConfig('offers', { list: ofList }); renderOffersAdmin(); }
+  async function addOffer(){
+    const title = document.getElementById('ofTitle').value.trim(), m = document.getElementById('ofMsg');
+    if(!title){ m.textContent = 'Title එක දාන්න.'; m.className = 'verify-status err'; return; }
+    const o = { id: Date.now(), title, desc: document.getElementById('ofDesc').value.trim(), price: parseFloat(document.getElementById('ofPrice').value) || 0, old: parseFloat(document.getElementById('ofOld').value) || 0,
+      badge: document.getElementById('ofBadge').value.trim(), color: document.getElementById('ofColor').value, gameSlug: document.getElementById('ofGame').value, region: document.getElementById('ofRegion').value, url: document.getElementById('ofUrl').value.trim() };
+    const f = document.getElementById('ofImage').files[0];
+    if(f){ try{ o.image = await fileToDataURL(f, 420, 0.85, 150000); }catch(e){ m.textContent = '❌ ' + (e.message || e); m.className = 'verify-status err'; return; } }
+    ofList.push(o); await saveOffers();
+    ['ofTitle', 'ofDesc', 'ofPrice', 'ofOld', 'ofBadge', 'ofUrl', 'ofImage'].forEach(i => document.getElementById(i).value = '');
+    m.textContent = '✅ Offer added — Home page එකේ පෙනේ.'; m.className = 'verify-status ok';
+  }
+  async function removeOffer(i){ if(!confirm('මේ offer එක remove කරනවද?')) return; ofList.splice(i, 1); await saveOffers(); }
+  async function toggleOffer(i){ ofList[i].hidden = !ofList[i].hidden; await saveOffers(); }
+  async function moveOffer(i, d){ const j = i + d; if(j < 0 || j >= ofList.length) return; const t = ofList[i]; ofList[i] = ofList[j]; ofList[j] = t; await saveOffers(); }
+  async function setOfferImage(i){ const img = await pickPackageImage(); if(!img) return; ofList[i].image = img; await saveOffers(); }
+
+  /* ---- Player-info API endpoints + tester ---- */
+  let apiEps = [];
+  async function renderApiTest(){
+    try{ const cfg = await fsGetConfig('playerApi', null); apiEps = (cfg && Array.isArray(cfg.urls) && cfg.urls.length) ? cfg.urls.map(e => Object.assign({}, e)) : PLAYER_INFO_DEFAULT_ENDPOINTS.map(e => Object.assign({}, e)); }catch(e){ apiEps = PLAYER_INFO_DEFAULT_ENDPOINTS.map(e => Object.assign({}, e)); }
+    drawApiEps();
+  }
+  function drawApiEps(){
+    document.getElementById('apiEpList').innerHTML = apiEps.map((e, i) => `
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;">
+        <b style="min-width:22px;">${i + 1}.</b>
+        <input type="text" value="${String(e.name).replace(/"/g, '&quot;')}" onchange="apiEps[${i}].name=this.value" style="max-width:150px;">
+        <input type="text" value="${String(e.url).replace(/"/g, '&quot;')}" onchange="apiEps[${i}].url=this.value.trim()" style="flex:1;min-width:240px;">
+        <label style="display:flex;align-items:center;gap:5px;font-size:.82rem;"><input type="checkbox" ${e.full ? 'checked' : ''} onchange="apiEps[${i}].full=this.checked"> Full</label>
+        <button class="mini-btn" ${i === 0 ? 'disabled' : ''} onclick="moveApiEp(${i}, -1)">↑</button>
+        <button class="mini-btn" ${i === apiEps.length - 1 ? 'disabled' : ''} onclick="moveApiEp(${i}, 1)">↓</button>
+        <button class="mini-btn del" onclick="apiEps.splice(${i}, 1); drawApiEps();">🗑</button>
+      </div>`).join('') || '<div style="color:var(--muted);">No endpoints (default ones will be used).</div>';
+  }
+  function moveApiEp(i, d){ const j = i + d; if(j < 0 || j >= apiEps.length) return; const t = apiEps[i]; apiEps[i] = apiEps[j]; apiEps[j] = t; drawApiEps(); }
+  function addApiEndpoint(){
+    const name = document.getElementById('apiEpName').value.trim() || 'API', url = document.getElementById('apiEpUrl').value.trim();
+    if(!/^https?:\/\//i.test(url)) return alert('https:// ඇතුළත් නිවැරදි URL එකක් දාන්න.');
+    apiEps.push({ name, url, full: document.getElementById('apiEpFull').checked });
+    ['apiEpName', 'apiEpUrl'].forEach(i => document.getElementById(i).value = ''); document.getElementById('apiEpFull').checked = false; drawApiEps();
+  }
+  async function saveApiEndpoints(){
+    const clean = apiEps.filter(e => /^https?:\/\//i.test(String(e.url || '').trim())).map(e => ({ name: String(e.name || 'API').trim(), url: String(e.url).trim(), full: !!e.full }));
+    const m = document.getElementById('apiEpMsg');
+    if(!clean.length){ m.textContent = 'අවම වශයෙන් endpoint එකක් ඕන.'; m.className = 'verify-status err'; return; }
+    await fsSetConfig('playerApi', { urls: clean }); apiEps = clean; setPlayerEndpoints(clean); drawApiEps();
+    m.textContent = '✅ Saved — site එකට දැන්ම බලපායි.'; m.className = 'verify-status ok';
+  }
+  async function resetApiEndpoints(){
+    if(!confirm('Default endpoints වලට reset කරනවද?')) return;
+    await fsSetConfig('playerApi', { urls: PLAYER_INFO_DEFAULT_ENDPOINTS }); apiEps = PLAYER_INFO_DEFAULT_ENDPOINTS.map(e => Object.assign({}, e)); setPlayerEndpoints(apiEps); drawApiEps();
+  }
+  async function runApiTest(){
+    const uid = document.getElementById('apiTestUid').value.replace(/\D/g, ''), out = document.getElementById('apiTestOut'), btn = document.getElementById('apiTestBtn');
+    if(!/^\d{8,12}$/.test(uid)) return alert('UID එක ඉලක්කම් 8-12ක් විය යුතුයි.');
+    btn.disabled = true; out.innerHTML = '<div style="color:var(--muted);">Testing... (sleeping free servers තත්පර 30ක් විතර ගත විය හැක)</div>';
+    const rows = [];
+    for(const ep of apiEps.filter(e => /^https?:\/\//i.test(e.url))){
+      const t0 = Date.now(); let status = '-', verdict = '', sample = '', color = 'var(--red)';
+      try{
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 35000);
+        const r = await fetch(piBuildUrl(uid, ep.url), { signal: ctl.signal, cache: 'no-store' }); clearTimeout(tm);
+        status = 'HTTP ' + r.status; const raw = await r.text(); sample = raw.slice(0, 220);
+        let d = null; try{ d = JSON.parse(raw); }catch(e){}
+        const nick = d ? piDeepFind(d, PI_NICK_KEYS) : null;
+        if(nick){ verdict = `✅ Working — ${piClean(nick)} · Lv ${piDeepFind(d, PI_LEVEL_KEYS) || '?'} · ${piDeepFind(d, PI_REGION_KEYS) || '?'}`; color = 'var(--green)'; }
+        else if(!d && raw.trim() && raw.trim().length <= 40 && !/[<>{}]/.test(raw) && r.ok){ verdict = `✅ Working (plain text) — ${raw.trim()}`; color = 'var(--green)'; }
+        else if(!d){ verdict = '⚠️ JSON නෙමෙයි (server sleeping / HTML page / වැරදි URL)'; color = '#ffb84d'; }
+        else { verdict = '⚠️ Response එකේ player data නැහැ (UID වැරදි හෝ API format වෙනස්)'; color = '#ffb84d'; }
+        if(ep.full && nick && !(d.guild || d.battle_royale || d.level != null)) verdict += ' · ⚠️ "Full data" ලෙස mark කරලා, ඒත් විස්තර අඩුයි';
+      }catch(e){ status = 'ERROR'; verdict = e && e.name === 'AbortError' ? '❌ Timeout (තත්පර 35)' : '❌ Network / CORS block වෙලා — browser එකෙන් call කරන්න බැහැ (Cloudflare relay භාවිත කරන්න)'; }
+      rows.push(`<div style="padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;"><b>${ep.name}${ep.full ? ' <small style="color:var(--cyan);">(full)</small>' : ''}</b><span style="color:var(--muted);font-size:.82rem;">${status} · ${Date.now() - t0} ms</span></div>
+        <div style="color:${color};margin:6px 0;font-weight:600;">${verdict}</div>
+        <div style="font-family:monospace;font-size:.72rem;color:var(--muted);word-break:break-all;">${piBuildUrl(uid, ep.url)}</div>
+        ${sample ? `<pre style="white-space:pre-wrap;word-break:break-all;font-size:.72rem;margin:8px 0 0;background:var(--bg-deep);padding:8px;border-radius:8px;">${sample.replace(/</g, '&lt;')}</pre>` : ''}</div>`);
+      out.innerHTML = rows.join('') + '<div style="color:var(--muted);">Testing...</div>';
+    }
+    out.innerHTML = rows.join('') || '<div style="color:var(--muted);">Endpoints නැහැ.</div>';
+    btn.disabled = false;
+  }
+
+  /* ---- Rare UIDs ---- */
+  async function renderRareAdmin(){
+    let list = [];
+    try{ list = await fsGetRareUids(); }catch(e){ console.error(e); }
+    list.sort((x, y) => (x.status === y.status ? 0 : (x.status === 'available' ? -1 : 1)) || String(y.createdAt).localeCompare(String(x.createdAt)));
+    document.getElementById('rareAdminBody').innerHTML = list.map(r => {
+      const sold = r.status !== 'available';
+      const buyer = sold ? `${(usersCache[r.soldTo] ? usersCache[r.soldTo].name + ' ' : '')}(${r.soldTo || '-'})<br><small style="color:var(--muted);">${r.soldAt ? new Date(r.soldAt).toLocaleString() : ''}</small>` : '-';
+      return `<tr><td style="font-family:monospace;font-weight:700;">${r.uid}</td><td>${r.label || '-'}</td><td>${fmtRs(r.price)}</td>
+        <td>${sold ? '<span style="color:#ff9bb0;">🔴 Sold</span>' : '<span style="color:var(--green);">🟢 Available</span>'}</td><td>${buyer}</td>
+        <td>${sold ? `<button class="btn btn-ghost btn-sm" onclick="releaseRareAdmin('${r._id}')">↩ Make available</button>` : `<button class="btn btn-ghost btn-sm" onclick="deleteRareAdmin('${r._id}')">🗑 Remove</button>`}</td></tr>`;
+    }).join('') || '<tr><td colspan="6" style="color:var(--muted);text-align:center;">No Rare UIDs yet.</td></tr>';
+  }
+  async function addRareUidAdmin(){
+    const uid = document.getElementById('rareNewUid').value.replace(/\D/g, ''), price = parseFloat(document.getElementById('rareNewPrice').value);
+    const label = document.getElementById('rareNewLabel').value.trim(), msg = document.getElementById('rareAdminMsg');
+    if(uid.length < 5 || !(price > 0)){ msg.textContent = 'UID සහ Price නිවැරදිව දාන්න.'; msg.className = 'verify-status err'; return; }
+    try{ await fsAddRareUid(uid, price, label); msg.textContent = '✅ Added ' + uid; msg.className = 'verify-status ok';
+      ['rareNewUid','rareNewPrice','rareNewLabel'].forEach(i => document.getElementById(i).value = ''); renderRareAdmin(); }
+    catch(e){ msg.textContent = '❌ ' + (e.message || e); msg.className = 'verify-status err'; }
+  }
+  async function bulkAddRareUid(){
+    const lines = document.getElementById('rareBulk').value.split('\n').map(l => l.trim()).filter(Boolean), msg = document.getElementById('rareAdminMsg');
+    let ok = 0; const bad = [];
+    for(const l of lines){
+      const p = l.split(/[,\t]/).map(x => x.trim());
+      const uid = (p[0] || '').replace(/\D/g, ''), price = parseFloat(p[1]);
+      if(uid.length < 5 || !(price > 0)){ bad.push(l); continue; }
+      try{ await fsAddRareUid(uid, price, p[2] || ''); ok++; }catch(e){ bad.push(l + ' (' + (e.message || 'error') + ')'); }
+    }
+    msg.textContent = `✅ ${ok} added` + (bad.length ? ` · ❌ ${bad.length} skipped: ${bad.join(' | ')}` : ''); msg.className = 'verify-status ' + (bad.length ? 'err' : 'ok');
+    if(ok) document.getElementById('rareBulk').value = ''; renderRareAdmin();
+  }
+  async function deleteRareAdmin(id){ if(!confirm('මේ UID එක remove කරනවද?')) return; await fsDeleteRareUid(id); renderRareAdmin(); }
+  async function releaseRareAdmin(id){ if(!confirm('මේ UID එක ආයෙත් Available කරනවද? (Buyer ට refund එකක් ස්වයංක්‍රීයව නොවේ — Order එක Reject කිරීමෙන් refund කරන්න.)')) return; await fsReleaseRareUid(id); renderRareAdmin(); }
+
+  /* ---- Reseller program ---- */
+  let rsAdminCfg = { keyPrice: 500, keyDays: 30, packages: [] };
+  async function renderResellerAdmin(){
+    try{ rsAdminCfg = Object.assign({ keyPrice: 500, keyDays: 30, packages: [] }, (await fsGetConfig('reseller', {})) || {}); }catch(e){}
+    document.getElementById('rsKeyPrice').value = rsAdminCfg.keyPrice; document.getElementById('rsKeyDays').value = rsAdminCfg.keyDays;
+    document.getElementById('rsPkgBody').innerHTML = (rsAdminCfg.packages || []).map((p, i) =>
+      `<tr><td>${imgThumb(p.image)}</td><td>${p.label}</td><td>${p.coins} 🪙</td><td><button class="btn btn-ghost btn-sm" onclick="setResellerPkgImage(${i})">🖼 Image</button> <button class="btn btn-ghost btn-sm" onclick="removeResellerPackage(${i})">🗑 Remove</button></td></tr>`).join('')
+      || '<tr><td colspan="4" style="color:var(--muted);text-align:center;">No packages yet.</td></tr>';
+    try{
+      const keys = await fsGetAllResellerKeys();
+      document.getElementById('rsKeysBody').innerHTML = keys.map(k => {
+        const exp = new Date(k.expiresAt) < new Date();
+        return `<tr><td style="font-family:monospace;">${k.key}</td><td>${(usersCache[k.phone] ? usersCache[k.phone].name + ' ' : '') + '(' + k.phone + ')'}</td><td>${fmtRs(k.price)}</td><td>${new Date(k.createdAt).toLocaleString()}</td><td>${new Date(k.expiresAt).toLocaleString()}</td><td>${exp ? '⌛ Expired' : (k.activated ? '✅ Active' : '🕓 Not activated')}</td></tr>`;
+      }).join('') || '<tr><td colspan="6" style="color:var(--muted);text-align:center;">No keys sold yet.</td></tr>';
+    }catch(e){ console.error('[Admin] reseller keys', e); }
+  }
+  async function saveResellerSettings(){
+    const price = parseFloat(document.getElementById('rsKeyPrice').value), days = parseInt(document.getElementById('rsKeyDays').value, 10);
+    const msg = document.getElementById('rsAdminMsg');
+    if(!(price > 0) || !(days > 0)){ msg.textContent = 'Price සහ days නිවැරදිව දාන්න.'; msg.className = 'verify-status err'; return; }
+    rsAdminCfg.keyPrice = price; rsAdminCfg.keyDays = days;
+    await fsSetConfig('reseller', rsAdminCfg);
+    msg.textContent = '✅ Saved.'; msg.className = 'verify-status ok';
+  }
+  async function addResellerPackage(){
+    const label = document.getElementById('rsPkgLabel').value.trim(), coins = parseFloat(document.getElementById('rsPkgCoins').value);
+    if(!label || !(coins > 0)) return alert('Package name සහ Coins ගාණ දාන්න.');
+    const rec = { id: Date.now(), label, coins };
+    const rf = document.getElementById('rsPkgImage').files[0];
+    if(rf){ try{ rec.image = await fileToDataURL(rf, 420, 0.85, 150000); }catch(e){ return alert('❌ ' + (e.message || e)); } }
+    rsAdminCfg.packages = (rsAdminCfg.packages || []).concat([rec]);
+    await fsSetConfig('reseller', rsAdminCfg);
+    document.getElementById('rsPkgLabel').value = ''; document.getElementById('rsPkgCoins').value = ''; document.getElementById('rsPkgImage').value = '';
+    renderResellerAdmin();
+  }
+  async function setResellerPkgImage(i){
+    const img = await pickPackageImage(); if(!img) return;
+    rsAdminCfg.packages[i].image = img; await fsSetConfig('reseller', rsAdminCfg); renderResellerAdmin();
+  }
+  async function removeResellerPackage(i){
+    if(!confirm('මේ package එක remove කරනවද?')) return;
+    rsAdminCfg.packages.splice(i, 1);
+    await fsSetConfig('reseller', rsAdminCfg);
+    renderResellerAdmin();
+  }
+
+  function switchAdminTab(tab, el){
+    document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.admin-panel-section').forEach(s=>s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-'+tab).classList.add('active');
+    if(tab === 'reseller') renderResellerAdmin();
+    if(tab === 'rareuid') renderRareAdmin();
+    if(tab === 'apitest') renderApiTest();
+    if(tab === 'offers') renderOffersAdmin();
+    if(tab === 'spin') renderSpinAdmin();
+  }
+
+  /* ---- SPIN WHEEL admin ---- */
+  let spAdminCfg = null;
+  async function renderSpinAdmin(){
+    spAdminCfg = await fsGetSpinConfig();
+    document.getElementById('spEnabled').checked = !!spAdminCfg.enabled;
+    document.getElementById('spCd').value = spAdminCfg.cooldownHours;
+    document.getElementById('spFirstN').value = spAdminCfg.firstUsers;
+    document.getElementById('spFirstP').value = spAdminCfg.firstPrize;
+    document.getElementById('spGap').value = spAdminCfg.bigGapSpins;
+    document.getElementById('spPrizeBody').innerHTML = spAdminCfg.prizes.map((p, i) => `<tr><td><b>Rs. ${p.amt}</b></td>
+      <td><input type="number" step="0.1" min="0" id="spW${i}" value="${p.w}" oninput="spChance()" style="width:90px"></td>
+      <td><input type="number" min="0" id="spM${i}" value="${p.min}" style="width:90px"></td><td id="spC${i}">-</td></tr>`).join('');
+    spChance();
+    try{
+      const meta = ((await fsGetConfig('spinMeta', null)) || {});
+      const fc = meta.firstCount || 0;
+      document.getElementById('spFirstInfo').textContent = `🏆 First-winners bonus: ${fc} / ${spAdminCfg.firstUsers} users ලා Rs. ${spAdminCfg.firstPrize} දිනලා තියෙනවා.`;
+      const rec = meta.recent || [];
+      document.getElementById('spWinBody').innerHTML = rec.length ? rec.map(r => `<tr><td>${new Date(r.at).toLocaleString()}</td><td>${r.name ? r.name + ' · ' : ''}${r.phone}</td><td><b>Rs. ${r.amount}</b></td><td>${r.first ? '🏆 first' : ''}</td></tr>`).join('')
+        : '<tr><td colspan="4" style="color:var(--muted);text-align:center;">තවම Spin කරලා නැහැ.</td></tr>';
+    }catch(e){ document.getElementById('spWinBody').innerHTML = '<tr><td colspan="4" style="color:#ff8a80;">Load fail: ' + (e.message || e) + '</td></tr>'; }
+  }
+  function spChance(){
+    const ws = spAdminCfg.prizes.map((p, i) => Math.max(0, Number(document.getElementById('spW' + i).value) || 0));
+    const t = ws.reduce((a, b) => a + b, 0) || 1;
+    ws.forEach((w, i) => { document.getElementById('spC' + i).textContent = (w / t * 100).toFixed(1) + '%'; });
+  }
+  async function saveSpinAdmin(){
+    const msg = document.getElementById('spAdminMsg');
+    const cfg = {
+      enabled: document.getElementById('spEnabled').checked,
+      cooldownHours: Math.max(1, Number(document.getElementById('spCd').value) || 24),
+      firstUsers: Math.max(0, parseInt(document.getElementById('spFirstN').value, 10) || 0),
+      firstPrize: Math.max(0, Number(document.getElementById('spFirstP').value) || 0),
+      bigGapSpins: Math.max(0, parseInt(document.getElementById('spGap').value, 10) || 0),
+      prizes: spAdminCfg.prizes.map((p, i) => ({ amt: p.amt, w: Math.max(0, Number(document.getElementById('spW' + i).value) || 0), min: Math.max(0, parseInt(document.getElementById('spM' + i).value, 10) || 0) }))
+    };
+    try{ await fsSetConfig('spinConfig', cfg); msg.textContent = '✅ Saved'; msg.className = 'verify-status ok'; spAdminCfg = spinMergeCfg(cfg); }
+    catch(e){ msg.textContent = '❌ ' + (e.message || e); msg.className = 'verify-status err'; adminErr(e, 'Spin settings save'); }
+  }
+  async function resetSpinAdmin(){
+    if(!confirm('Default odds වලට reset කරන්නද?')) return;
+    try{ await fsSetConfig('spinConfig', null); }catch(e){ adminErr(e, 'Spin reset'); return; }
+    renderSpinAdmin();
+  }
+
+  async function renderAll(){
+    try{
+      await Promise.all([
+        refreshOrdersCache(), refreshGamesCache(), 
+        refreshWalletsCache(), refreshUsersCache(), refreshRedeemCodesCache(),
+        refreshPriceOverridesCache(), refreshFfImageOverridesCache(), refreshFfRegionPackagesCache(), refreshReviewsCache(), refreshStoreCache(),
+        refreshEventCache(), refreshWalletReqsCache(),
+        refreshPinsCache(), refreshShellOrdersCache(), refreshShellUsersCache(), refreshShellSoldOutCache(),
+         refreshAccountsCache(), refreshAdBannersCache(),
+        refreshEventBannersCache(),
+      ]);
+    } catch(err){
+      console.error('[Admin] renderAll error', err);
+      alert('⚠️ Database එකට connect වෙන්න බැරි උනා: ' + ((err && err.message) ? err.message : err) + '\n\nFirestore Rules Publish කරලා තියෙනවද බලන්න.');
+    }
+    renderStats();
+    renderOrdersTable();
+    renderGamesTable();
+    renderWalletsTable();
+    renderCodesTable();
+    renderPricesTable();
+    renderUsersTable();
+    renderReviewsTable();
+    renderStoreStatus();
+    document.getElementById('announceInput').value = storeCache.announcement || '';
+    renderEventAdminPreview();
+    renderWalletReqsTable();
+    renderAccountsTable();
+    renderBannersTable();
+    renderEventBannersTable();
+    renderDbStatus();
+    renderAnalytics();
+    renderFfPackages();
+    renderPinsTable();
+    renderShellOrdersTable();
+    renderShellProductsTable();
+    renderShellUsersTable();
+  }
+
+  /* ---- UPCOMING EVENT ---- */
+  function renderEventAdminPreview(){
+    const box = document.getElementById('eventPreviewBox');
+    if(eventCache && eventCache.name){
+      document.getElementById('eventNameInput').value = eventCache.name;
+      document.getElementById('eventDateInput').value = eventCache.date || '';
+      box.innerHTML = eventCache.image
+        ? `<img src="${eventCache.image}" style="width:160px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line);">`
+        : `<div style="color:var(--muted);">No image set.</div>`;
+    } else {
+      document.getElementById('eventNameInput').value = '';
+      document.getElementById('eventDateInput').value = '';
+      box.innerHTML = `<div style="color:var(--muted);">No event set currently.</div>`;
+    }
+  }
+  async function saveUpcomingEvent(){
+    const name = document.getElementById('eventNameInput').value.trim();
+    const date = document.getElementById('eventDateInput').value.trim();
+    const imageFile = document.getElementById('eventImageInput').files[0];
+    const msg = document.getElementById('eventSaveMsg');
+    if(!name){ msg.textContent = 'Event name එකක් දාන්න.'; msg.className = 'verify-status'; return; }
+
+    let image = eventCache && eventCache.image ? eventCache.image : null;
+    try{
+      if(imageFile){ image = await readFileAsDataURL(imageFile, 'photo'); }
+      await setUpcomingEvent({ name, date, image });
+    }catch(e){ msg.textContent = '❌ Save fail: ' + (e.message || e); msg.className = 'verify-status err'; adminErr(e, 'Event save'); return; }
+    document.getElementById('eventImageInput').value = '';
+    msg.textContent = '✅ Event saved!';
+    msg.className = 'verify-status ok';
+    renderEventAdminPreview();
+  }
+  async function clearUpcomingEventAdmin(){
+    if(!confirm('Upcoming Event එක clear කරනවද?')) return;
+    await clearUpcomingEvent();
+    renderEventAdminPreview();
+  }
+
+  /* ---- GAMES CRUD ---- */
+
+  /* ---- Input slots (1-6) + Region boxes (20) editor, shared by "Add game" and "Edit game" ---- */
+  const MAX_SLOTS = 6, MAX_REGIONS = 20;
+  const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  function slotsEditorHtml(p, g){
+    g = g || {};
+    let fields = (g.fields || []).slice();
+    if(!fields.length && g.fieldType === 'dual'){ fields = [{label: g.field1Label || 'User ID', example: ''}, {label: g.field2Label || 'Zone ID', example: ''}]; }
+    const regions = (g.regions || []).slice();
+    let h = `<div style="margin:12px 0 6px;font-weight:700;">🔢 Input Slots (1-6) <small style="color:var(--muted);font-weight:400;">— customer ට පෙන්වන UID වගේ boxes. Label + Example දාන්න. හිස් slot එකක් පෙන්වන්නේ නැහැ. (Slots තිබ්බොත් උඩ "Field type" එකට වඩා මේවා priority.)</small></div>
+      <div style="display:grid;gap:8px;">`;
+    for(let k = 0; k < MAX_SLOTS; k++){
+      const f = fields[k] || {};
+      h += `<div style="display:grid;grid-template-columns:62px 1fr 1fr;gap:8px;align-items:center;">
+        <span style="color:var(--cyan);font-weight:700;font-size:.82rem;">Slot ${k+1}</span>
+        <input type="text" id="${p}SlotL${k}" placeholder="Label (e.g. Player ID)" value="${esc(f.label)}">
+        <input type="text" id="${p}SlotE${k}" placeholder="Example (e.g. 5123456789)" value="${esc(f.example)}"></div>`;
+    }
+    const ia = (g.idApi && g.idApi.url) || '';
+    h += `</div><div style="margin:16px 0 6px;font-weight:700;">⚡ Auto ID Verify API <small style="color:var(--muted);font-weight:400;">— (Free Fire හැර) game එකේ Player ID එක auto verify කරන API. <code>{id}</code> = Slot 1, <code>{zone}</code> = Slot 2 (Zone/Server ID). හිස් නම් "Set" button එක භාවිත වේ. API එක nickname JSON එකෙන් auto හොයාගන්නවා.</small></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="text" id="${p}IdApi" value="${esc(ia)}" placeholder="https://api.example.com/nickname/ml?id={id}&zone={zone}" style="flex:1;min-width:260px;"><button type="button" class="mini-btn done" onclick="testIdApi('${p}')">▶ Test</button></div>
+      <div style="margin:16px 0 6px;font-weight:700;">🌍 Regions (20 boxes) <small style="color:var(--muted);font-weight:400;">— Region name + flag country code(s) (e.g. <b>lk</b> හෝ <b>sg,my,lk</b>; flag එක නැත්නම් හිස්ව තියන්න). අදාල ඒවා විතරක් පුරවන්න.</small></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;">`;
+    for(let k = 0; k < MAX_REGIONS; k++){
+      const r = regions[k] || {};
+      h += `<div style="display:grid;grid-template-columns:24px 1fr 86px;gap:6px;align-items:center;">
+        <span style="color:var(--muted);font-size:.78rem;text-align:right;">${k+1}</span>
+        <input type="text" id="${p}RegN${k}" placeholder="Region name" value="${esc(r.name)}">
+        <input type="text" id="${p}RegF${k}" placeholder="flag" value="${esc(r.flags)}"></div>`;
+    }
+    return h + '</div>';
+  }
+  function readSlots(p){
+    const fields = [], regions = [];
+    for(let k = 0; k < MAX_SLOTS; k++){
+      const label = document.getElementById(p + 'SlotL' + k).value.trim();
+      if(label) fields.push({ label, example: document.getElementById(p + 'SlotE' + k).value.trim() });
+    }
+    for(let k = 0; k < MAX_REGIONS; k++){
+      const name = document.getElementById(p + 'RegN' + k).value.trim();
+      if(name) regions.push({ name, flags: document.getElementById(p + 'RegF' + k).value.replace(/\s/g, '').toLowerCase() });
+    }
+    const idApiUrl = (document.getElementById(p + 'IdApi') || {}).value || '';
+    return { fields, regions, idApi: idApiUrl.trim() };
+  }
+  /* Test an Auto ID Verify API from the admin panel (asks for an ID and a Zone, shows exactly what came back) */
+  async function testIdApi(p){
+    const url = (document.getElementById(p + 'IdApi').value || '').trim();
+    if(!/^https?:\/\//i.test(url)) return alert('මුලින් API URL එක දාන්න.');
+    const id = prompt('Test කරන්න Player ID එක:'); if(!id) return;
+    const zone = url.indexOf('{zone}') >= 0 ? (prompt('Zone / Server ID:') || '') : '';
+    const r = await idApiLookup(url, id, zone);
+    alert((r.ok ? '✅ Working\nNickname: ' + r.nickname : (r.notFound ? '❌ ID not found (API answered "not found")' : '⚠️ Could not verify: ' + r.reason)) + '\n\nURL: ' + idApiBuildUrl(url, id, zone) + (r.sample ? '\n\nResponse: ' + r.sample : ''));
+  }
+  function applySlots(game, s){
+    if(s.fields.length) game.fields = s.fields; else delete game.fields;
+    if(s.regions.length) game.regions = s.regions; else delete game.regions;
+    if(/^https?:\/\//i.test(s.idApi)) game.idApi = { url: s.idApi }; else delete game.idApi;
+  }
+  function renderGamesTable(){
+    const ns = document.getElementById('newGameSlots'); if(ns && !ns.innerHTML.trim()) ns.innerHTML = slotsEditorHtml('new', {});
+    document.getElementById('gamesBody').innerHTML = gamesCache.map((g,i)=>{
+      const img = gameImageSrc(g);
+      const pkgCount = (g.packages && g.packages.length) || 0;
+      return `
+      <tr>
+        <td>${img ? `<img src="${img}" style="width:36px;height:36px;object-fit:cover;border-radius:8px;">` : '🎮'}</td>
+        <td>${g.name}</td><td>${g.desc||'-'}</td>
+        <td>${g.status==='active' ? (g.maintenance ? '🛠 Maintenance' : '✅ Active') : '⏳ Coming Soon'}</td>
+        <td>${pkgCount} pkg${pkgCount!==1?'s':''}</td>
+        <td>
+          <button class="mini-btn save" onclick="openGamePkgEditor(${i})">📦 Packages</button>
+          <button class="mini-btn save" onclick="openGameEditPanel(${i})">✏️ Edit</button>
+          <button class="mini-btn save" onclick="toggleGameStatus(${i})">🔁 Active/Soon</button>
+          ${g.status==='active' ? `<button class="mini-btn ${g.maintenance ? 'done' : 'del'}" onclick="toggleGameMaintenance(${i})">${g.maintenance ? '✅ Maintenance OFF' : '🛠 Maintenance ON'}</button>` : ''}
+          <button class="mini-btn del" onclick="deleteGame(${i})">🗑</button>
+        </td>
+      </tr>
+      <tr id="gameEditRow-${i}" style="display:none;"><td colspan="6">
+        <div style="background:var(--bg-deep);border:1px solid var(--line);border-radius:10px;padding:14px;">
+          <div class="add-code-row">
+            <input type="text" id="editGameName-${i}" placeholder="Name" value="${g.name.replace(/"/g,'&quot;')}">
+            <input type="text" id="editGameDesc-${i}" placeholder="Description" value="${(g.desc||'').replace(/"/g,'&quot;')}">
+            <input type="text" id="editGameRegion-${i}" placeholder="Region" value="${(g.region||'').replace(/"/g,'&quot;')}">
+          </div>
+          <div class="add-code-row">
+            <select id="editGameFieldType-${i}" onchange="toggleEditGameDualLabels(${i})" style="background:var(--bg-panel);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;">
+              <option value="uid" ${(!g.fieldType || g.fieldType==='uid') ? 'selected':''}>Player ID / UID (single field)</option>
+              <option value="dual" ${g.fieldType==='dual' ? 'selected':''}>Dual ID (e.g. User ID + Zone ID)</option>
+              <option value="email" ${g.fieldType==='email' ? 'selected':''}>Email Address</option>
+            </select>
+          </div>
+          <div class="add-code-row" id="editGameDualLabelsRow-${i}" style="display:${g.fieldType==='dual' ? 'flex':'none'};">
+            <input type="text" id="editGameField1Label-${i}" placeholder="Field 1 Label" value="${(g.field1Label||'').replace(/"/g,'&quot;')}">
+            <input type="text" id="editGameField2Label-${i}" placeholder="Field 2 Label" value="${(g.field2Label||'').replace(/"/g,'&quot;')}">
+          </div>
+          ${slotsEditorHtml('e' + i, g)}
+          <div class="add-code-row">
+            <input type="file" id="editGameImage-${i}" accept="image/*" style="background:var(--bg-panel);border:1px solid var(--line);color:var(--text);padding:9px 14px;border-radius:10px;">
+            <label style="display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem;white-space:nowrap;">
+              <input type="checkbox" id="editGameHidden-${i}" ${g.hidden ? 'checked' : ''}> Hide from Games page
+            </label>
+          </div>
+          <div class="add-code-row">
+            <button class="btn btn-primary" onclick="saveGameEdit(${i})">💾 Save</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('gameEditRow-${i}').style.display='none';">Cancel</button>
+          </div>
+        </div>
+      </td></tr>`;
+    }).join('');
+  }
+  function openGameEditPanel(i){
+    const row = document.getElementById('gameEditRow-'+i);
+    if(row) row.style.display = row.style.display === 'none' ? 'table-row' : 'none';
+  }
+  function toggleEditGameDualLabels(i){
+    const row = document.getElementById('editGameDualLabelsRow-'+i);
+    row.style.display = document.getElementById('editGameFieldType-'+i).value === 'dual' ? 'flex' : 'none';
+  }
+  async function saveGameEdit(i){
+    const games = gamesCache.slice();
+    const name = document.getElementById('editGameName-'+i).value.trim();
+    const desc = document.getElementById('editGameDesc-'+i).value.trim();
+    const region = document.getElementById('editGameRegion-'+i).value.trim();
+    const fieldType = document.getElementById('editGameFieldType-'+i).value;
+    const field1Label = document.getElementById('editGameField1Label-'+i).value.trim();
+    const field2Label = document.getElementById('editGameField2Label-'+i).value.trim();
+    const imageFile = document.getElementById('editGameImage-'+i).files[0];
+    const hidden = document.getElementById('editGameHidden-'+i).checked;
+    if(!name){ alert('Game name එකක් දාන්න.'); return; }
+    games[i] = Object.assign({}, games[i], { name, desc, region, hidden });
+    if(fieldType === 'uid'){ delete games[i].fieldType; delete games[i].field1Label; delete games[i].field2Label; }
+    else {
+      games[i].fieldType = fieldType;
+      if(fieldType === 'dual'){ games[i].field1Label = field1Label || 'User ID'; games[i].field2Label = field2Label || 'Zone ID'; }
+      else { delete games[i].field1Label; delete games[i].field2Label; }
+    }
+    applySlots(games[i], readSlots('e' + i));
+    try{
+      if(imageFile){ games[i].image = await readFileAsDataURL(imageFile, 'game'); }
+      await saveGames(games);
+    }catch(e){ adminErr(e, 'Game edit save'); renderGamesTable(); return; }
+    renderGamesTable();
+  }
+  /* every admin image goes through the compressor (resize + JPEG) so it always fits Firestore's 1MB limit.
+     kind: 'game' (square icon) | 'banner' (wide) | 'photo' (account / event) */
+  const IMG_PRESETS = { game:[640,0.85,260000], banner:[1400,0.82,520000], photo:[1100,0.82,420000] };
+  async function readFileAsDataURL(file, kind){
+    const a = IMG_PRESETS[kind || 'photo'];
+    if(!file) return null;
+    if(file.type && file.type.indexOf('image/') !== 0) throw new Error('Image file එකක් (PNG / JPG / WEBP) විතරක් දාන්න.');
+    return fileToDataURL(file, a[0], a[1], a[2]);
+  }
+  function adminErr(e, ctx){
+    console.error('[admin] ' + ctx, e);
+    const m = (e && (e.message || e.code)) || String(e);
+    const hint = /permission|insufficient/i.test(m) ? '\n\n(Firebase Rules වල write permission නැහැ — Images database (sakindustore-f9526) Rules බලන්න.)'
+      : (/offline|network|unavailable/i.test(m) ? '\n\n(Internet connection එක check කරන්න.)' : '');
+    alert('❌ ' + ctx + ' fail උනා.\n' + m + hint);
+  }
+  function toggleNewGameDualLabels(){
+    const row = document.getElementById('newGameDualLabelsRow');
+    row.style.display = document.getElementById('newGameFieldType').value === 'dual' ? 'flex' : 'none';
+  }
+  async function addGame(){
+    const name = document.getElementById('newGameName').value.trim();
+    const desc = document.getElementById('newGameDesc').value.trim();
+    const region = document.getElementById('newGameRegion').value.trim();
+    const status = document.getElementById('newGameStatus').value;
+    const fieldType = document.getElementById('newGameFieldType').value;
+    const field1Label = document.getElementById('newGameField1Label').value.trim();
+    const field2Label = document.getElementById('newGameField2Label').value.trim();
+    const imageFile = document.getElementById('newGameImage').files[0];
+    const hidden = document.getElementById('newGameHidden').checked;
+    if(!name){ alert('Game name එකක් දාන්න.'); return; }
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');
+    const newGame = { slug, name, desc, status, packages: [] };
+    if(region) newGame.region = region;
+    if(fieldType !== 'uid') newGame.fieldType = fieldType;
+    if(fieldType === 'dual'){
+      newGame.field1Label = field1Label || 'User ID';
+      newGame.field2Label = field2Label || 'Zone ID';
+    }
+    applySlots(newGame, readSlots('new'));
+    if(hidden) newGame.hidden = true;
+    const games = gamesCache.slice();
+    try{
+      if(imageFile){ newGame.image = await readFileAsDataURL(imageFile, 'game'); }
+      games.push(newGame);
+      await saveGames(games);
+    }catch(e){ adminErr(e, 'Game add'); return; }
+    document.getElementById('newGameRegion').value = '';
+    document.getElementById('newGameName').value = '';
+    document.getElementById('newGameDesc').value = '';
+    document.getElementById('newGameImage').value = '';
+    document.getElementById('newGameHidden').checked = false;
+    document.getElementById('newGameFieldType').value = 'uid';
+    document.getElementById('newGameField1Label').value = '';
+    document.getElementById('newGameField2Label').value = '';
+    toggleNewGameDualLabels();
+    document.getElementById('newGameSlots').innerHTML = slotsEditorHtml('new', {});
+    renderGamesTable();
+  }
+  async function toggleGameMaintenance(i){
+    const games = gamesCache.slice();
+    games[i] = Object.assign({}, games[i], { maintenance: !games[i].maintenance });
+    await saveGames(games);
+    renderGamesTable();
+  }
+  async function toggleGameStatus(i){
+    const games = gamesCache.slice();
+    const g = games[i];
+    if(g.status !== 'active' && (!g.packages || g.packages.length === 0)){
+      alert('⚠️ Active කරන්න කලින්, අඩුම ගානේ package එකක් add කරන්න — "📦 Packages" button එක click කරන්න.');
+      return;
+    }
+    games[i] = Object.assign({}, g, { status: g.status === 'active' ? 'coming-soon' : 'active' });
+    await saveGames(games);
+    renderGamesTable();
+  }
+  async function deleteGame(i){
+    const games = gamesCache.slice();
+    games.splice(i,1);
+    await saveGames(games);
+    renderGamesTable();
+  }
+  async function resetGamesToDefault(){
+    if(!confirm('Games list එක default state එකට reset කරනවද? ඔබ දාපු custom games/changes ටික delete වේ.')) return;
+    await saveGames(defaultGames.slice());
+    renderGamesTable();
+  }
+  async function syncNewDefaultGames(){
+    const existingSlugs = new Set(gamesCache.map(g => g.slug));
+    const toAdd = defaultGames.filter(g => !existingSlugs.has(g.slug));
+    if(toAdd.length === 0){ alert('✅ අලුත් games කිසිවක් නැහැ — ඔබේ list එකේ ඔක්කොම දැනටමත් තියෙනවා.'); return; }
+    if(!confirm(`${toAdd.length} අලුත් games add කරනවද? (${toAdd.map(g=>g.name).join(', ')})\n\nමේකෙන් ඔබේ existing games/packages වලට කිසිම හානියක් වෙන්නේ නැහැ.`)) return;
+    const games = gamesCache.concat(toAdd);
+    await saveGames(games);
+    renderGamesTable();
+    alert(`✅ Games ${toAdd.length}ක් add කළා!`);
+  }
+
+  /* ---- package pictures: choose a file, shrink it (~400px) and hand back a data URL ---- */
+  function pickPackageImage(){
+    return new Promise(resolve => {
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = async () => {
+        const f = inp.files && inp.files[0]; if(!f) return resolve(null);
+        try{ resolve(await fileToDataURL(f, 420, 0.85, 150000)); }catch(e){ alert('❌ ' + (e.message || e)); resolve(null); }
+      };
+      inp.click();
+    });
+  }
+  const imgThumb = (src, empty) => src ? `<img src="${src}" style="width:38px;height:38px;object-fit:cover;border-radius:8px;vertical-align:middle;">` : (empty || '-');
+
+  /* ---- PER-GAME PACKAGE EDITOR ---- */
+  let editingGameIndex = null;
+  function openGamePkgEditor(i){
+    editingGameIndex = i;
+    document.getElementById('gamePkgEditorTitle').textContent = '📦 ' + gamesCache[i].name + ' — Packages';
+    document.getElementById('gamePkgEditor').style.display = 'block';
+    renderGamePkgTable();
+    document.getElementById('gamePkgEditor').scrollIntoView({behavior:'smooth'});
+  }
+  function closeGamePkgEditor(){
+    editingGameIndex = null;
+    document.getElementById('gamePkgEditor').style.display = 'none';
+  }
+  function renderGamePkgTable(){
+    if(editingGameIndex === null) return;
+    const pkgs = gamesCache[editingGameIndex].packages || [];
+    document.getElementById('gamePkgBody').innerHTML = pkgs.length ? pkgs.map((p,i)=>`
+      <tr><td>${imgThumb(p.image)}</td><td>${p.label}</td><td>Rs. ${p.price}</td>
+        <td><button class="mini-btn done" onclick="setGamePkgImage(${i})">🖼 ${p.image ? 'Change' : 'Add'} image</button>${p.image ? ` <button class="mini-btn" onclick="clearGamePkgImage(${i})">✕ img</button>` : ''} <button class="mini-btn del" onclick="deleteGamePackage(${i})">🗑</button></td>
+      </tr>`).join('') : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">Packages කිසිවක් නැහැ.</td></tr>`;
+  }
+  async function addGamePackage(){
+    if(editingGameIndex === null) return;
+    const label = document.getElementById('newPkgLabel').value.trim();
+    const price = parseInt(document.getElementById('newPkgPrice').value, 10);
+    const imageFile = document.getElementById('newPkgImage') ? document.getElementById('newPkgImage').files[0] : null;
+    if(!label || !price){ alert('Package label සහ price දෙකම දාන්න.'); return; }
+    const pkg = { label, price };
+    if(imageFile){ try{ pkg.image = await fileToDataURL(imageFile, 420, 0.85, 150000); }catch(e){ alert('❌ ' + (e.message || e)); return; } }
+    const games = gamesCache.slice();
+    const g = Object.assign({}, games[editingGameIndex]);
+    g.packages = (g.packages || []).slice();
+    g.packages.push(pkg);
+    games[editingGameIndex] = g;
+    await saveGames(games);
+    if(document.getElementById('newPkgImage')) document.getElementById('newPkgImage').value = '';
+    document.getElementById('newPkgLabel').value = '';
+    document.getElementById('newPkgPrice').value = '';
+    renderGamePkgTable();
+    renderGamesTable();
+  }
+  async function setGamePkgImage(i){
+    if(editingGameIndex === null) return;
+    const img = await pickPackageImage(); if(!img) return;
+    const games = gamesCache.slice(); const g = Object.assign({}, games[editingGameIndex]);
+    g.packages = (g.packages || []).slice(); g.packages[i] = Object.assign({}, g.packages[i], { image: img });
+    games[editingGameIndex] = g; await saveGames(games); renderGamePkgTable(); renderGamesTable();
+  }
+  async function clearGamePkgImage(i){
+    if(editingGameIndex === null) return;
+    const games = gamesCache.slice(); const g = Object.assign({}, games[editingGameIndex]);
+    g.packages = (g.packages || []).slice(); const p = Object.assign({}, g.packages[i]); delete p.image; g.packages[i] = p;
+    games[editingGameIndex] = g; await saveGames(games); renderGamePkgTable(); renderGamesTable();
+  }
+  async function deleteGamePackage(i){
+    if(editingGameIndex === null) return;
+    const games = gamesCache.slice();
+    const g = Object.assign({}, games[editingGameIndex]);
+    g.packages = (g.packages || []).slice();
+    g.packages.splice(i,1);
+    games[editingGameIndex] = g;
+    await saveGames(games);
+    renderGamePkgTable();
+    renderGamesTable();
+  }
+
+  /* ---- WALLET REQUESTS (customer-submitted) ---- */
+  let walletReqsCache = [];
+  async function refreshWalletReqsCache(){
+    walletReqsCache = await fsGetWalletRequests();
+  }
+  function renderWalletReqsTable(){
+    document.getElementById('walletReqsBody').innerHTML = walletReqsCache.length ? walletReqsCache.map(r => `
+      <tr>
+        <td>${r.name||'-'}</td><td>${r.phone}</td><td>Rs. ${r.amount}</td>
+        <td>${r.method || 'Ez Cash'} → ${walletLabel(r.walletType || 'ez')}${r.source ? '<br><small>' + r.source + '</small>' : ''}${r.reference ? '<br><small>Ref: <b>' + r.reference + '</b> · ' + (r.paymentTime || '') + '</small>' : ''}${r.agentFee ? '<br><small style="color:var(--gold)">Agent fee −Rs. ' + r.agentFee + ' → credit Rs. ' + r.creditAmount + '</small>' : ''}</td>
+        <td>${proofCell(r)}</td>
+        <td>${r.date}</td><td>${r.status}</td>
+        <td>${r.status === 'Pending' ? `<button class="mini-btn done" onclick="approveWalletRequest('${r._docId}')">✔ Approve</button>` : '-'}</td>
+      </tr>`).join('') : `<tr><td colspan="8" style="color:var(--muted);text-align:center;">No requests yet.</td></tr>`;
+  }
+  async function approveWalletRequest(docId){
+    const req = walletReqsCache.find(r => r._docId === docId);
+    if(!req) return;
+    const wType = req.walletType || 'ez';
+    const credit = req.creditAmount != null ? req.creditAmount : req.amount;
+    if(!confirm(`Rs. ${credit} ${req.phone} ගේ ${walletLabel(wType)} එකට add කරනවද?` + (req.reference ? `\nReference: ${req.reference} ${req.paymentTime || ''}` : ''))) return;
+    await creditUserWallet(req.phone, credit, wType);
+    await fsUpdateWalletRequest(docId, { status: 'Approved' });
+    await refreshWalletReqsCache();
+    renderWalletReqsTable();
+    renderWalletsTable();
+  }
+
+
+
+
+
+  /* ---- ANALYTICS + CSV ---- */
+  function dayKey(ts){ const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function renderAnalytics(){
+    const live = ordersCache.filter(o => o.status !== 'Rejected');
+    const now = Date.now(), DAY = 86400000;
+    const sum = list => list.reduce((s, o) => s + (Number(o.amount) || 0), 0);
+    const inLast = d => live.filter(o => now - o.id < d * DAY);
+    const today = live.filter(o => dayKey(o.id) === dayKey(now));
+    const card = (label, big, small) => `<div style="background:var(--bg-panel-2);border:1px solid var(--line);border-radius:14px;padding:16px;"><div style="color:var(--muted);font-size:.85rem;">${label}</div><div style="font-size:1.5rem;font-weight:800;margin-top:4px;">${big}</div><div style="color:var(--muted);font-size:.8rem;margin-top:2px;">${small}</div></div>`;
+    document.getElementById('anCards').innerHTML =
+      card('Today', fmtRs(sum(today)), today.length + ' orders') +
+      card('Last 7 days', fmtRs(sum(inLast(7))), inLast(7).length + ' orders') +
+      card('Last 30 days', fmtRs(sum(inLast(30))), inLast(30).length + ' orders') +
+      card('Average order', fmtRs(live.length ? sum(live) / live.length : 0), 'all time, ' + live.length + ' orders') +
+      card('Pending', String(ordersCache.filter(o => o.status === 'Processing').length), 'waiting for approval');
+    // 14-day bars
+    const days = []; for(let i = 13; i >= 0; i--) days.push(dayKey(now - i * DAY));
+    const byDay = {}; live.forEach(o => { const k = dayKey(o.id); byDay[k] = (byDay[k] || 0) + (Number(o.amount) || 0); });
+    const max = Math.max(1, ...days.map(k => byDay[k] || 0));
+    document.getElementById('anChart').innerHTML = days.map(k => `<div title="${k}: ${fmtRs(byDay[k] || 0)}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;"><div style="height:${Math.round(((byDay[k] || 0) / max) * 100)}%;min-height:${byDay[k] ? 3 : 0}px;background:linear-gradient(180deg,var(--cyan),var(--purple,#7c5cff));border-radius:5px 5px 0 0;"></div></div>`).join('');
+    document.getElementById('anChartLabels').innerHTML = days.map(k => `<div style="flex:1;text-align:center;">${k.slice(8)}</div>`).join('');
+    const top = (map, n, fmt) => Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, n)
+      .map(([k, v]) => `<tr><td>${k}</td><td style="text-align:right;">${fmt(v)}</td></tr>`).join('') || '<tr><td style="color:var(--muted);">No data</td></tr>';
+    const pk = {}, cu = {}, pay = {};
+    live.forEach(o => {
+      pk[o.package] = (pk[o.package] || 0) + 1;
+      const who = (usersCache[o.userPhone] && usersCache[o.userPhone].name) ? usersCache[o.userPhone].name + ' (' + o.userPhone + ')' : (o.userPhone || 'guest');
+      cu[who] = (cu[who] || 0) + (Number(o.amount) || 0);
+      pay[o.payment] = (pay[o.payment] || 0) + 1;
+    });
+    document.getElementById('anPackages').innerHTML = top(pk, 5, v => v + ' orders');
+    document.getElementById('anCustomers').innerHTML = top(cu, 5, v => fmtRs(v));
+    document.getElementById('anPayments').innerHTML = top(pay, 6, v => v + ' orders');
+  }
+  function csvCell(v){ v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function exportOrdersCsv(){
+    const head = ['Order No','Date','Customer phone','Customer name','Package','UID','Player','Level','Account region','Store region','Amount','Processing fee','Total charged','Payment','Status'];
+    const rows = ordersCache.map(o => [o.id, o.date, o.userPhone, (usersCache[o.userPhone] || {}).name, o.package, o.uid, o.player, o.level, o.playerRegion, o.region, o.amount, o.processingFee || 0, o.totalCharged || o.amount, o.payment, o.status]);
+    const csv = '\ufeff' + [head, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'sakindustore-orders-' + dayKey(Date.now()) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  /* WhatsApp message to the customer about their order */
+  function notifyCustomer(docId){
+    const o = ordersCache.find(x => x._docId === docId); if(!o || !o.userPhone) return;
+    const name = (usersCache[o.userPhone] || {}).name || '';
+    const msg = o.status === 'Approved' ? `Hi ${name}, ඔබේ order #${o.id} (${o.package}) සම්පූර්ණ කළා ✅ ස්තූතියි! — SakinduStore`
+      : o.status === 'Rejected' ? `Hi ${name}, ඔබේ order #${o.id} (${o.package}) reject වුණා. විස්තර සඳහා reply කරන්න. — SakinduStore`
+      : `Hi ${name}, ඔබේ order #${o.id} (${o.package}) අපට ලැබුණා, ටික වේලාවකින් process කරනවා. — SakinduStore`;
+    window.open(waLink(o.userPhone, msg), '_blank');
+  }
+
+  /* ---- FREE FIRE REGION PACKAGES ---- */
+  async function saveFfPackages(){ await fsSetConfig('ffRegionPackages', ffRegionPackagesCache); }
+  function renderFfPackages(){
+    const sel = document.getElementById('ffpRegion');
+    if(!sel.options.length){
+      sel.innerHTML = `<option value="${FF_BONUS_KEY}">🔥 50% BONUS (SG/MY/LK, Thailand, Taiwan වල උඩින්ම gold frame එකෙන්)</option>` + FF_REGIONS.map(r => `<option value="${r.value}">${r.label}</option>`).join('');
+      sel.value = FF_BONUS_KEY;
+    }
+    const list = ffRegionPackagesCache[sel.value] || [];
+    document.getElementById('ffpBody').innerHTML = list.length ? list.map(p => `
+      <tr><td>${imgThumb(p.image)}</td><td>${p.cat}</td><td>${p.label}</td><td>${fmtRs(p.price)}</td><td>${p.old ? fmtRs(p.old) : '-'}</td><td>${p.badge || '-'}</td>
+        <td><button class="mini-btn done" onclick="editFfPackage('${p.id}')">✏️ Price</button> <button class="mini-btn done" onclick="setFfPkgImage('${p.id}')">🖼 Image</button>${p.image ? ` <button class="mini-btn" onclick="clearFfPkgImage('${p.id}')">✕ img</button>` : ''} <button class="mini-btn del" onclick="deleteFfPackage('${p.id}')">🗑 Delete</button></td></tr>`).join('')
+      : `<tr><td colspan="7" style="color:var(--muted);text-align:center;">මේ region එකට Packages නැහැ — ${sel.value === 'SG/MY/LK' ? 'සාමාන්‍ය packages පමණයි පෙනෙන්නේ' : 'Free Fire page එකේ "COMING SOON" පෙනෙනවා'}.</td></tr>`;
+  }
+  async function addFfPackage(){
+    const msg = document.getElementById('ffpMsg');
+    const region = document.getElementById('ffpRegion').value;
+    const cat = document.getElementById('ffpCat').value.trim() || 'Diamonds';
+    const label = document.getElementById('ffpLabel').value.trim();
+    const price = parseFloat(document.getElementById('ffpPrice').value);
+    const old = parseFloat(document.getElementById('ffpOld').value);
+    const badge = document.getElementById('ffpBadge').value.trim();
+    if(!label){ msg.textContent = 'Package name එක දාන්න.'; msg.className = 'verify-status'; return; }
+    if(!price || price <= 0){ msg.textContent = 'Price එක දාන්න.'; msg.className = 'verify-status'; return; }
+    if(/[<>"'`]/.test(cat + label + badge)){ msg.textContent = 'Name වල < > " \' ` අකුරු දාන්න බැහැ.'; msg.className = 'verify-status err'; return; }
+    await refreshFfRegionPackagesCache();            // re-read so two admins do not overwrite each other
+    const pk = { id: 'p' + Date.now(), cat, label, price, old: old > 0 ? old : null, badge };
+    const pf = document.getElementById('ffpImage').files[0];
+    if(pf){ try{ pk.image = await fileToDataURL(pf, 420, 0.85, 150000); }catch(e){ msg.textContent = '❌ ' + (e.message || e); msg.className = 'verify-status err'; return; } }
+    (ffRegionPackagesCache[region] = ffRegionPackagesCache[region] || []).push(pk);
+    await saveFfPackages();
+    msg.textContent = `✅ "${label}" ${region} region එකට add කළා.`; msg.className = 'verify-status ok';
+    ['ffpLabel','ffpPrice','ffpOld','ffpBadge','ffpImage'].forEach(id => document.getElementById(id).value = '');
+    renderFfPackages();
+  }
+  async function editFfPackage(id){
+    const region = document.getElementById('ffpRegion').value;
+    const p = (ffRegionPackagesCache[region] || []).find(x => x.id === id);
+    if(!p) return;
+    const v = prompt(`"${p.label}" අලුත් price එක (Rs.):`, p.price);
+    if(v === null) return;
+    const n = parseFloat(v);
+    if(!n || n <= 0){ alert('වැරදි price එකක්.'); return; }
+    p.price = n; await saveFfPackages(); renderFfPackages();
+  }
+  async function setFfPkgImage(id){
+    const region = document.getElementById('ffpRegion').value;
+    const p = (ffRegionPackagesCache[region] || []).find(x => x.id === id); if(!p) return;
+    const img = await pickPackageImage(); if(!img) return;
+    p.image = img; await saveFfPackages(); renderFfPackages();
+  }
+  async function clearFfPkgImage(id){
+    const region = document.getElementById('ffpRegion').value;
+    const p = (ffRegionPackagesCache[region] || []).find(x => x.id === id); if(!p) return;
+    delete p.image; await saveFfPackages(); renderFfPackages();
+  }
+  async function deleteFfPackage(id){
+    if(!confirm('මේ package එක delete කරනවද?')) return;
+    const region = document.getElementById('ffpRegion').value;
+    ffRegionPackagesCache[region] = (ffRegionPackagesCache[region] || []).filter(x => x.id !== id);
+    await saveFfPackages(); renderFfPackages();
+  }
+
+  /* ---- DATABASES ---- */
+  function renderDbStatus(){
+    const rows = [
+      ['main', 'All text data: users, wallets, orders, wallet requests, games, settings, reviews, codes, Shell users & pins'],
+      ['images', 'All images: payment proofs, game/package images, banners, event image, account photos, profile pictures'],
+      ['orders', 'Optional extra slot for orders + Shell Topup orders']
+    ];
+    document.getElementById('dbStatusBody').innerHTML = rows.map(([k, what]) => {
+      const st = dbStatus[k] || {};
+      return `<tr><td><strong>${k}</strong></td><td>${st.connected ? `<span style="color:var(--green);">✅ ${st.projectId}</span>` : '<span style="color:var(--muted);">— not connected (uses main)</span>'}</td><td>${what}</td></tr>`;
+    }).join('');
+  }
+  async function runImageMigration(){
+    const btn = document.getElementById('migrateBtn'), log = document.getElementById('migrateLog');
+    if(!dbStatus.images || !dbStatus.images.connected){ log.textContent = '⚠️ Images database connect වෙලා නැහැ (firebase-init.js බලන්න).'; return; }
+    if(!confirm('පරණ images ඔක්කොම Images database එකට මාරු කරනවද?')) return;
+    btn.disabled = true; log.textContent = 'Running...\n';
+    try{
+      const r = await fsMigrateImagesToImagesDb(line => { log.textContent += line + '\n'; });
+      log.textContent += `\n✅ Done — configs: ${r.configs} (${r.configImages} images), order receipts: ${r.orders}, wallet receipts: ${r.walletRequests}, profile pictures: ${r.avatars}`;
+      if(r.errors.length) log.textContent += '\n⚠️ Errors:\n' + r.errors.join('\n');
+      await renderAll();
+    } catch(e){ log.textContent += '\n❌ ' + (e.message || e); }
+    btn.disabled = false;
+  }
+
+  /* ---- PAYMENT PROOFS (stored in the proofs database; old records may still embed the image) ---- */
+  function proofCell(x){
+    if(x.receipt) return `<a href="${x.receipt}" target="_blank"><img src="${x.receipt}" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line);"></a>`;
+    if(x.proofId) return `<button class="mini-btn done" onclick="viewProof('${x.proofId}')">🧾 View</button>`;
+    return '-';
+  }
+  async function viewProof(id){
+    const ov = document.getElementById('proofViewer');
+    const box = document.getElementById('proofViewerBody');
+    box.innerHTML = '<div style="color:var(--muted);padding:30px;">Loading...</div>';
+    ov.style.display = 'flex';
+    try{
+      const p = await fsGetProof(id);
+      box.innerHTML = p && p.dataUrl
+        ? `<img src="${p.dataUrl}" style="max-width:100%;max-height:78vh;border-radius:10px;"><div style="color:var(--muted);font-size:.85rem;margin-top:8px;">${p.name || ''} ${p.phone ? '· ' + p.phone : ''}</div>`
+        : '<div style="color:var(--red);padding:30px;">Proof not found.</div>';
+    } catch(e){ box.innerHTML = `<div style="color:var(--red);padding:30px;">Could not load proof: ${e.message || e}</div>`; }
+  }
+  function closeProofViewer(){ document.getElementById('proofViewer').style.display = 'none'; }
+
+  /* ---- SHELL PINS ---- */
+  let pinsCache = [];
+  async function refreshPinsCache(){ pinsCache = await fsGetPins(); try{ pinStockCache = await fsGetPinStock(); }catch(e){ pinStockCache = []; } }
+  function pinStatusLabel(st){
+    return { available:'🟢 Available', reserved:'🟡 Reserved', sold:'🟠 Sold', redeemed:'⚪ Redeemed' }[st] || st;
+  }
+  function renderPinsTable(){
+    renderPinStock();
+    const avail = {};
+    pinsCache.filter(p => p.status === 'available').forEach(p => {
+      const k = p.shells + '|' + p.price; (avail[k] = avail[k] || { shells:p.shells, price:p.price, n:0 }).n++;
+    });
+    const rows = Object.values(avail).sort((a,b) => a.shells - b.shells);
+    document.getElementById('pinStockSummary').innerHTML = rows.length
+      ? rows.map(r => `<span style="display:inline-block;margin:0 10px 8px 0;padding:6px 14px;border-radius:999px;background:var(--bg-panel-2);border:1px solid var(--line);color:var(--text);">🐚 ${r.shells} · ${fmtRs(r.price)} → <strong>${r.n} in stock</strong></span>`).join('')
+      : 'Stock නැහැ.';
+    const f = document.getElementById('pinFilter').value;
+    const list = pinsCache.filter(p => f === 'all' || p.status === f)
+      .sort((a,b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    document.getElementById('pinsBody').innerHTML = list.length ? list.map(p => `
+      <tr>
+        <td style="font-family:monospace;">${p.code}</td><td>${p.shells}</td><td>${fmtRs(p.price)}</td>
+        <td>${pinStatusLabel(p.status)}</td>
+        <td>${p.redeemedBy || p.soldTo || p.reservedFor || '-'}</td>
+        <td>${p.status === 'available' ? `<button class="mini-btn del" onclick="deletePin('${p._id}')">🗑 Delete</button>` : '-'}</td>
+      </tr>`).join('') : `<tr><td colspan="6" style="color:var(--muted);text-align:center;">No pins.</td></tr>`;
+  }
+  /* ---- stock: codes are generated when a customer buys (db.js claimGeneratedPin) ---- */
+  let pinStockCache = [];
+  function renderPinStock(){
+    document.getElementById('pinStockBody').innerHTML = pinStockCache.length ? pinStockCache.map(x => `<tr>
+      <td>🐚 ${x.shells}</td><td>${fmtRs(x.price)}</td><td><b style="color:${x.stock > 0 ? 'var(--green)' : 'var(--red)'}">${x.stock}</b>${x.stock <= 0 ? ' · SOLD OUT' : ''}</td>
+      <td><button class="mini-btn done" onclick="editPinStock('${x.id}')">✏️ Set stock</button> <button class="mini-btn del" onclick="removePinStock('${x.id}')">🗑</button></td></tr>`).join('')
+      : '<tr><td colspan="4" style="color:var(--muted);text-align:center;">Stock නැහැ — ඉහළින් Add කරන්න.</td></tr>';
+  }
+  async function addPinStock(){
+    const msg = document.getElementById('pinMsg');
+    const shells = parseInt(document.getElementById('pinShells').value, 10), price = parseFloat(document.getElementById('pinPrice').value), qty = parseInt(document.getElementById('pinQty').value, 10);
+    if(!shells || shells <= 0){ msg.textContent = 'Shells ගාන දාන්න.'; msg.className = 'verify-status'; return; }
+    if(!price || price <= 0){ msg.textContent = 'Price එක දාන්න.'; msg.className = 'verify-status'; return; }
+    if(!qty || qty <= 0){ msg.textContent = 'Stock ගාන දාන්න.'; msg.className = 'verify-status'; return; }
+    try{ await fsAddPinStock(shells, price, qty); }
+    catch(e){ msg.textContent = '❌ ' + (e.message || e); msg.className = 'verify-status err'; adminErr(e, 'Pin stock add'); return; }
+    msg.textContent = `✅ 🐚 ${shells} · ${fmtRs(price)} → Stock ${qty}ක් add කළා. Customer Buy කරද්දි code auto generate වේ.`; msg.className = 'verify-status ok';
+    document.getElementById('pinQty').value = '';
+    await refreshPinsCache(); renderPinsTable();
+  }
+  async function editPinStock(id){
+    const x = pinStockCache.find(s => s.id === id); if(!x) return;
+    const v = prompt(`🐚 ${x.shells} · ${fmtRs(x.price)} — අලුත් Stock ගාන:`, x.stock); if(v === null) return;
+    const n = parseInt(v, 10); if(isNaN(n) || n < 0){ alert('වැරදි ගානක්.'); return; }
+    try{ await fsSetPinStock(id, n); }catch(e){ adminErr(e, 'Stock update'); return; }
+    await refreshPinsCache(); renderPinsTable();
+  }
+  async function removePinStock(id){
+    if(!confirm('මේ Stock item එක remove කරනවද? (කලින් විකුණපු codes වලට බලපාන්නේ නැහැ)')) return;
+    try{ await fsDeletePinStock(id); }catch(e){ adminErr(e, 'Stock remove'); return; }
+    await refreshPinsCache(); renderPinsTable();
+  }
+  /* manual (ready-made) codes — still supported */
+  async function addPins(){
+    const msg = document.getElementById('pinMsg');
+    const manual = document.getElementById('pinCodes').value.split('\n').map(c => c.trim()).filter(Boolean);
+    const shells = parseInt(document.getElementById('pinShells').value, 10);
+    const price = parseFloat(document.getElementById('pinPrice').value);
+    if(!manual.length){ msg.textContent = 'Code එකක් හෝ කිහිපයක් දාන්න.'; msg.className = 'verify-status'; return; }
+    if(!shells || shells <= 0){ msg.textContent = 'Shells ගාන දාන්න.'; msg.className = 'verify-status'; return; }
+    if(!price || price <= 0){ msg.textContent = 'Price එක දාන්න.'; msg.className = 'verify-status'; return; }
+    if(manual.some(c => c.includes('/') || c.length > 120)){ msg.textContent = "Code එකක '/' තියෙන්න බැහැ (හෝ දිග වැඩියි)."; msg.className = 'verify-status err'; return; }
+    msg.textContent = 'Adding...'; msg.className = 'verify-status';
+    let added = 0, dup = [];
+    for(const c of manual){
+      try{ await fsAddPin(c, shells, price); added++; }
+      catch(err){ if(err.code === 'exists') dup.push(c); else { adminErr(err, 'Pins add'); msg.textContent = '❌ ' + (err.message || err); msg.className = 'verify-status err'; return; } }
+    }
+    msg.innerHTML = `✅ Manual pins ${added}ක් add කළා (🐚 ${shells} · ${fmtRs(price)}).` + (dup.length ? `<br>⚠️ දැනටමත් තියෙන codes ${dup.length}ක් skip කළා: ${dup.join(', ')}` : '');
+    msg.className = 'verify-status ok'; document.getElementById('pinCodes').value = '';
+    await refreshPinsCache(); renderPinsTable();
+  }
+  async function deletePin(id){
+    if(!confirm('මේ Pin එක delete කරනවද?')) return;
+    await fsDeletePin(id);
+    await refreshPinsCache(); renderPinsTable();
+  }
+
+  /* ---- SHELL ORDERS ---- */
+  let shellOrdersCache = [];
+  async function refreshShellOrdersCache(){ shellOrdersCache = await fsGetShellOrders(); }
+  function renderShellOrdersTable(){
+    document.getElementById('shellOrdersBody').innerHTML = shellOrdersCache.length ? shellOrdersCache.map(o => `
+      <tr>
+        <td>${o.date}</td>
+        <td>${o.name || '-'}<br><small style="color:var(--muted);">${o.email}</small></td>
+        <td>${o.uid}${o.player ? `<br><small style="color:var(--muted);">${o.player}${o.level ? ' · Lv ' + o.level : ''}${o.playerRegion ? ' · ' + o.playerRegion : ''}</small>` : ''}${o.guild ? `<br><small style="color:var(--gold);">🏰 ${o.guild.name || ''} · ID ${o.guild.id || ''}${o.guild.level != null ? ' · Lv ' + o.guild.level : ''}</small>` : ''}${o.contact ? `<br><small style="color:var(--cyan);">📞 ${o.contact}</small>` : ''}</td>
+        <td>${(o.items || []).map(i => `${i.qty}× ${i.name}`).join('<br>')}</td>
+        <td>🐚 ${o.totalShells}</td>
+        <td>${o.status}</td>
+        <td>${o.status === 'Processing'
+          ? `<button class="mini-btn done" onclick="completeShellOrder('${o._docId}')">✔ Complete</button>
+             <button class="mini-btn del" onclick="rejectShellOrderAdmin('${o._docId}')">✖ Reject + Refund</button>` : '-'}</td>
+      </tr>`).join('') : `<tr><td colspan="7" style="color:var(--muted);text-align:center;">No shell orders yet.</td></tr>`;
+  }
+  async function completeShellOrder(docId){
+    await fsUpdateShellOrder(docId, { status: 'Completed' });
+    await refreshShellOrdersCache(); renderShellOrdersTable();
+  }
+  async function rejectShellOrderAdmin(docId){
+    if(!confirm('Reject කරලා Shells customer ට refund කරනවද?')) return;
+    await fsRejectShellOrder(docId);
+    await refreshShellOrdersCache(); renderShellOrdersTable();
+    await refreshShellUsersCache(); renderShellUsersTable();
+  }
+
+  /* ---- SHELL PRODUCTS (sold out) ---- */
+  let shellSoldOutCache = {};
+  async function refreshShellSoldOutCache(){ shellSoldOutCache = await fsGetShellSoldOut(); }
+  function renderShellProductsTable(){
+    document.getElementById('shellProductsBody').innerHTML = SHELL_PRODUCTS.map(p => {
+      const sold = !!shellSoldOutCache[p.id];
+      return `<tr>
+        <td>${p.name}</td><td>🐚 ${p.shells}</td>
+        <td>${sold ? '<span style="color:var(--red);">🛑 SOLD OUT</span>' : '<span style="color:var(--green);">✅ Available</span>'}</td>
+        <td><button class="mini-btn ${sold ? 'done' : 'del'}" onclick="toggleShellSoldOut('${p.id}')">${sold ? '✔ Mark Available' : '🛑 Mark Sold Out'}</button></td>
+      </tr>`;
+    }).join('');
+  }
+  async function toggleShellSoldOut(id){
+    await refreshShellSoldOutCache();                 // re-read so two admins don't overwrite each other
+    if(shellSoldOutCache[id]) delete shellSoldOutCache[id]; else shellSoldOutCache[id] = true;
+    await fsSetShellSoldOut(shellSoldOutCache);
+    renderShellProductsTable();
+  }
+
+  /* ---- SHELL USERS ---- */
+  let shellUsersCache = [];
+  async function refreshShellUsersCache(){ shellUsersCache = await fsGetShellUsers(); }
+  function renderShellUsersTable(){
+    document.getElementById('shellUserSelect').innerHTML = shellUsersCache.length
+      ? shellUsersCache.map(u => `<option value="${u._email}">${u.name} (${u._email})</option>`).join('')
+      : '<option value="">No Shell Topup users yet</option>';
+    document.getElementById('shellUsersBody').innerHTML = shellUsersCache.length ? shellUsersCache.map(u => `
+      <tr><td>${u.name}</td><td>${u._email}</td><td>🐚 ${u.shells || 0}</td><td>${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '-'}</td></tr>`).join('')
+      : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No users yet.</td></tr>`;
+  }
+  async function adjustShellUser(sign){
+    const msg = document.getElementById('shellUserMsg');
+    const email = document.getElementById('shellUserSelect').value;
+    const amt = parseInt(document.getElementById('shellAdjustAmount').value, 10);
+    if(!email){ msg.textContent = 'User කෙනෙක් select කරන්න.'; msg.className = 'verify-status'; return; }
+    if(!amt || amt <= 0){ msg.textContent = 'වැරදි amount එකක්.'; msg.className = 'verify-status'; return; }
+    try{
+      const bal = await fsAdjustShells(email, sign * amt);
+      msg.textContent = `✅ Done. New balance: 🐚 ${bal}`; msg.className = 'verify-status ok';
+      document.getElementById('shellAdjustAmount').value = '';
+      await refreshShellUsersCache(); renderShellUsersTable();
+    } catch(err){
+      msg.textContent = err.code === 'insufficient' ? '⚠️ User ගේ shells ප්‍රමාණවත් නැහැ.' : ('❌ ' + (err.message || err));
+      msg.className = 'verify-status err';
+    }
+  }
+
+  /* ---- ACCOUNT STORE ---- */
+  function renderAccountsTable(){
+    document.getElementById('accountsBody').innerHTML = accountsCache.length ? accountsCache.map((a,i)=>`
+      <tr>
+        <td>${(a.images && a.images[0]) || a.image ? `<img src="${(a.images && a.images[0]) || a.image}" style="width:40px;height:40px;object-fit:cover;border-radius:6px;">` : '🎮'}</td>
+        <td>${a.title}</td><td>Rs. ${a.price}</td>
+        <td><button class="mini-btn del" onclick="deleteAccount(${i})">🗑</button></td>
+      </tr>`).join('') : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No listings yet.</td></tr>`;
+  }
+  async function addAccount(){
+    const title = document.getElementById('newAcctTitle').value.trim();
+    const price = parseInt(document.getElementById('newAcctPrice').value, 10);
+    const description = document.getElementById('newAcctDesc').value.trim();
+    const imageFiles = Array.from(document.getElementById('newAcctImage').files).slice(0, 10);
+    if(!title || !price){ alert('Title සහ Price දෙකම දාන්න.'); return; }
+    const acct = { title, price, description, images: [] };
+    const accounts = accountsCache.slice();
+    try{
+      for(const f of imageFiles){ acct.images.push(await readFileAsDataURL(f, 'photo')); }
+      accounts.push(acct);
+      await saveAccounts(accounts);
+    }catch(e){ adminErr(e, 'Account listing save'); return; }
+    document.getElementById('newAcctTitle').value = '';
+    document.getElementById('newAcctPrice').value = '';
+    document.getElementById('newAcctDesc').value = '';
+    document.getElementById('newAcctImage').value = '';
+    renderAccountsTable();
+  }
+  async function deleteAccount(i){
+    const accounts = accountsCache.slice();
+    accounts.splice(i,1);
+    try{ await saveAccounts(accounts); }catch(e){ adminErr(e, 'Delete'); return; }
+    renderAccountsTable();
+  }
+
+  /* ---- AD BANNERS ---- */
+  function renderBannersTable(){
+    document.getElementById('bannersBody').innerHTML = adBannersCache.length ? adBannersCache.map((b,i)=>`
+      <tr>
+        <td>${b.image ? `<img src="${b.image}" style="width:60px;height:32px;object-fit:cover;border-radius:6px;">` : '-'}</td>
+        <td style="max-width:200px;word-break:break-all;">${b.link}</td>
+        <td><button class="mini-btn del" onclick="deleteAdBanner(${i})">🗑</button></td>
+      </tr>`).join('') : `<tr><td colspan="3" style="color:var(--muted);text-align:center;">No banners yet.</td></tr>`;
+  }
+  async function addAdBanner(){
+    const link = document.getElementById('newBannerLink').value.trim();
+    const imageFile = document.getElementById('newBannerImage').files[0];
+    if(!link || !imageFile){ alert('Link එකයි image එකයි දෙකම දාන්න.'); return; }
+    const banners = adBannersCache.slice();
+    try{
+      const banner = { link, image: await readFileAsDataURL(imageFile, 'banner') };
+      banners.push(banner);
+      await saveAdBanners(banners);
+    }catch(e){ adminErr(e, 'Ad banner save'); return; }
+    document.getElementById('newBannerLink').value = '';
+    document.getElementById('newBannerImage').value = '';
+    renderBannersTable();
+  }
+  async function deleteAdBanner(i){
+    const banners = adBannersCache.slice();
+    banners.splice(i,1);
+    try{ await saveAdBanners(banners); }catch(e){ adminErr(e, 'Delete'); return; }
+    renderBannersTable();
+  }
+
+  /* ---- EVENT BANNERS ---- */
+  function renderEventBannersTable(){
+    document.getElementById('eventBannersBody').innerHTML = eventBannersCache.length ? eventBannersCache.map((b,i)=>`
+      <tr>
+        <td>${b.image ? `<img src="${b.image}" style="width:50px;height:32px;object-fit:cover;border-radius:6px;">` : '-'}</td>
+        <td>${b.name}</td><td>${b.date||'-'}</td>
+        <td><button class="mini-btn del" onclick="deleteEventBanner(${i})">🗑</button></td>
+      </tr>`).join('') : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No banners yet.</td></tr>`;
+  }
+  async function addEventBanner(){
+    const name = document.getElementById('newEvtBannerName').value.trim();
+    const date = document.getElementById('newEvtBannerDate').value.trim();
+    const imageFile = document.getElementById('newEvtBannerImage').files[0];
+    if(!name){ alert('Event name එකක් දාන්න.'); return; }
+    const banner = { name, date };
+    const banners = eventBannersCache.slice();
+    try{
+      if(imageFile){ banner.image = await readFileAsDataURL(imageFile, 'banner'); }
+      banners.push(banner);
+      await saveEventBanners(banners);
+    }catch(e){ adminErr(e, 'Event banner save'); return; }
+    document.getElementById('newEvtBannerName').value = '';
+    document.getElementById('newEvtBannerDate').value = '';
+    document.getElementById('newEvtBannerImage').value = '';
+    renderEventBannersTable();
+  }
+  async function deleteEventBanner(i){
+    const banners = eventBannersCache.slice();
+    banners.splice(i,1);
+    try{ await saveEventBanners(banners); }catch(e){ adminErr(e, 'Delete'); return; }
+    renderEventBannersTable();
+  }
+
+  /* ---- WALLET RECHARGE ---- */
+  function renderWalletsTable(){
+    const select = document.getElementById('rechargeUserSelect');
+    const phones = Object.keys(usersCache);
+    select.innerHTML = phones.length
+      ? phones.map(p => `<option value="${p}">${usersCache[p].name} (${p})</option>`).join('')
+      : `<option value="">No registered users yet</option>`;
+
+    const rows = phones.map(p => `
+      <tr><td>${usersCache[p].name}</td><td>${p}</td><td>${fmtRs(round2((walletsCache[p] || 0) + (bankWalletsCache[p] || 0)))}</td><td>${Math.floor(coinWalletsCache[p] || 0).toLocaleString('en-US')} 🪙</td></tr>`).join('');
+    document.getElementById('walletsBody').innerHTML = rows || `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No users yet.</td></tr>`;
+  }
+  async function rechargeWallet(){
+    const phone = document.getElementById('rechargeUserSelect').value;
+    const type = document.getElementById('rechargeWalletType').value;
+    const amount = parseFloat(document.getElementById('rechargeAmount').value);
+    const msg = document.getElementById('rechargeMsg');
+    if(!phone){ msg.textContent = 'User කෙනෙක් select කරන්න.'; msg.className='verify-status'; return; }
+    if(!amount || amount <= 0){ msg.textContent = 'වැරදි amount එකක්.'; msg.className='verify-status'; return; }
+    const newBal = await creditUserWallet(phone, amount, type);
+    msg.textContent = `✅ ${fmtRs(amount)} → ${walletLabel(type)} credited! New balance: ${fmtRs(newBal)}`;
+    msg.className = 'verify-status ok';
+    document.getElementById('rechargeAmount').value = '';
+    renderWalletsTable();
+  }
+  async function deductWallet(){
+    const phone = document.getElementById('rechargeUserSelect').value;
+    const type = document.getElementById('rechargeWalletType').value;
+    const amount = parseFloat(document.getElementById('rechargeAmount').value);
+    const msg = document.getElementById('rechargeMsg');
+    if(!phone){ msg.textContent = 'User කෙනෙක් select කරන්න.'; msg.className='verify-status'; return; }
+    if(!amount || amount <= 0){ msg.textContent = 'වැරදි amount එකක්.'; msg.className='verify-status'; return; }
+    try{
+      const newBal = await creditUserWallet(phone, -amount, type);
+      msg.textContent = `✅ ${fmtRs(amount)} deducted from ${walletLabel(type)}! New balance: ${fmtRs(newBal)}`;
+      msg.className = 'verify-status ok';
+      document.getElementById('rechargeAmount').value = '';
+      renderWalletsTable();
+    } catch(err){
+      if(err.code === 'insufficient'){
+        const b = await fsGetWalletBalances(phone);
+        msg.textContent = `⚠️ ${walletLabel(type)} balance එක ${fmtRs(type === 'bank' ? b.bank : b.ez)} විතරයි — ${fmtRs(amount)} deduct කරන්න බැහැ.`;
+        msg.className = 'verify-status err';
+      } else throw err;
+    }
+  }
+
+  /* ---- STORE STATUS ---- */
+  function renderStoreStatus(){
+    const closed = isStoreClosed();
+    document.getElementById('storeStatusDisplay').innerHTML = closed
+      ? '<span style="color:var(--red);">🛑 Store is CLOSED</span>'
+      : '<span style="color:var(--green);">✅ Store is OPEN</span>';
+    document.getElementById('storeToggleBtn').textContent = closed ? '✅ Open the Store' : '🛑 Close the Store';
+    renderToolMaint();
+  }
+  async function saveBg(){
+    const v = document.getElementById('bgSelect').value; storeCache.bg = v; await fsSetConfig('store', storeCache); applyBg(v);
+    const m = document.getElementById('bgMsg'); m.textContent = '✅ Saved'; m.className = 'verify-status ok';
+  }
+  async function saveUsdLkr(){
+    const v = parseFloat(document.getElementById('usdLkrRate').value), m = document.getElementById('usdLkrMsg');
+    if(!(v > 0)){ m.textContent = 'නිවැරදි rate එකක් දාන්න.'; m.className = 'verify-status err'; return; }
+    storeCache.usdToLkr = v; await fsSetConfig('store', storeCache);
+    m.textContent = '✅ Saved'; m.className = 'verify-status ok';
+  }
+  function renderToolMaint(){
+    const rateEl = document.getElementById('usdLkrRate'); if(rateEl && !rateEl.value) rateEl.value = storeCache.usdToLkr || 300;
+    const bgEl = document.getElementById('bgSelect'); if(bgEl) bgEl.value = storeCache.bg || 'navy';
+    document.getElementById('toolMaintList').innerHTML = TOOL_LIST.map(t => {
+      const on = isToolInMaintenance(t.key);
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;">
+        <b>${t.icon} ${t.title}</b><span>${on ? '<span style="color:#ffb84d;">🛠 Maintenance</span>' : '<span style="color:var(--green);">✅ Live</span>'}</span>
+        <button class="btn btn-ghost btn-sm" onclick="toggleToolMaint('${t.key}')">${on ? 'Turn OFF' : 'Turn ON'}</button></div>`;
+    }).join('');
+  }
+  async function toggleToolMaint(key){
+    await setToolMaintenance(key, !isToolInMaintenance(key));
+    renderToolMaint();
+  }
+  async function toggleStoreStatus(){
+    await setStoreClosed(!isStoreClosed());
+    renderStoreStatus();
+  }
+
+  function renderStats(){
+    document.getElementById('statOrders').textContent = ordersCache.length;
+    document.getElementById('statPending').textContent = ordersCache.filter(o=>o.status==='Processing').length;
+    document.getElementById('statRevenue').textContent = ordersCache.reduce((s,o)=>s+o.amount,0);
+    document.getElementById('statUsers').textContent = Object.keys(usersCache).length;
+  }
+
+  function renderOrdersTable(){
+    const term = (document.getElementById('orderSearch')?.value || '').trim().toLowerCase();
+    const orders = term
+      ? ordersCache.filter(o => (o.uid||'').toLowerCase().includes(term) || (o.player||'').toLowerCase().includes(term))
+      : ordersCache;
+    document.getElementById('ordersBody').innerHTML = orders.length ? orders.map((o)=>`
+      <tr>
+        <td>${o.uid}${o.region ? `<br><small style="color:var(--muted);">${o.region}</small>` : ''}</td><td>${o.player || '-'}${o.level ? `<br><small style="color:var(--muted);">Lv ${o.level}${o.playerRegion ? ' · ' + o.playerRegion : ''}</small>` : ''}</td><td>${o.package}${o.pinCode ? `<br><small style="color:var(--green);font-family:monospace;">🔑 ${o.pinCode}</small>` : ''}</td><td>Rs. ${o.amount}${o.processingFee ? `<br><small style="color:var(--gold);">+${fmtRs(o.processingFee)} fee</small>` : ''}</td><td>${o.payment}</td>
+        <td>${proofCell(o)}</td>
+        <td>${o.date}</td>
+        <td>${o.status}</td>
+        <td>
+          <button class="mini-btn done" onclick="markDone('${o._docId}')">✔ Approve</button>
+          <button class="mini-btn del" onclick="rejectOrder('${o._docId}')">✖ Reject</button>
+          <button class="mini-btn done" title="WhatsApp message to customer" onclick="notifyCustomer('${o._docId}')">💬</button>
+          <button class="mini-btn del" onclick="deleteOrderRow('${o._docId}')">🗑</button>
+        </td>
+      </tr>`).join('') : `<tr><td colspan="9" style="color:var(--muted);text-align:center;">No orders yet.</td></tr>`;
+  }
+  async function markDone(docId){
+    const o = ordersCache.find(x => x._docId === docId);
+    if(o && o.pinDocId && !o.pinCode){
+      if(!confirm('Receipt verify කළාද? Approve කළාම Redeem Pin එක customer ට පෙන්වයි.')) return;
+      await fsApprovePinOrder(docId);
+    } else {
+      await fsUpdateOrder(docId, { status: 'Approved' });
+    }
+    await refreshOrdersCache();
+    renderOrdersTable();
+    renderStats();
+  }
+  async function rejectOrder(docId){
+    const o = ordersCache.find(x => x._docId === docId);
+    if(o && o.status === 'Approved' && o.pinCode){ alert('⚠️ Pin එක දැනටමත් deliver කරලා — මේ order එක Reject කරන්න බැහැ.'); return; }
+    const willRefund = o && o.walletType && o.status === 'Processing';
+    if(!confirm('මේ order එක Reject කරනවද?' + (willRefund ? `\n\n${fmtRs(o.totalCharged || o.amount)} customer ගේ ${walletLabel(o.walletType)} එකට refund වේ.` : '') + (o && o.pinDocId ? '\n\nReserve කරපු Redeem Pin එක ආයෙත් stock එකට එකතු වේ.' : ''))) return;
+    const r = await fsRejectOrderSafe(docId);
+    if(r.refunded){ await refreshWalletsCache(); renderWalletsTable(); }
+    await refreshPinsCache(); renderPinsTable();
+    await refreshOrdersCache();
+    renderOrdersTable();
+    renderStats();
+  }
+  async function deleteOrderRow(docId){
+    await fsDeleteOrder(docId);
+    await refreshOrdersCache();
+    renderOrdersTable();
+    renderStats();
+  }
+  function exportOrdersCSV(){
+    if(!ordersCache.length){ alert('No orders to export.'); return; }
+    const headers = ['UID','Player','Package','Amount','Payment','Date','Status'];
+    const rows = ordersCache.map(o => [o.uid, o.player||'', o.package, o.amount, o.payment, o.date, o.status]);
+    const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], {type:'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'sakindustore-orders.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function saveAnnouncement(){
+    const text = document.getElementById('announceInput').value.trim();
+    await setAnnouncement(text);
+    alert('✅ Announcement saved!');
+  }
+  async function clearAnnouncement(){
+    await setAnnouncement('');
+    document.getElementById('announceInput').value = '';
+    alert('🗑 Announcement cleared.');
+  }
+
+  function renderCodesTable(){
+    const entries = Object.entries(redeemCodesCache);
+    document.getElementById('codesBody').innerHTML = entries.length ? entries.map(([code,e])=>`
+      <tr><td>${code}</td><td>Rs. ${e.amount}</td>
+        <td>${e.category === 'giveaway' ? '🎁 Giveaway' : '🎟️ Normal'}</td>
+        <td>${e.usedCount||0}${e.maxUses ? ' / ' + e.maxUses : ' (unlimited)'}</td>
+        <td><button class="mini-btn del" onclick="deleteCode('${code}')">🗑 Delete</button></td>
+      </tr>`).join('') : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">No codes yet.</td></tr>`;
+  }
+  async function addCode(){
+    const name = document.getElementById('newCodeName').value.trim().toUpperCase();
+    const value = parseInt(document.getElementById('newCodeValue').value, 10);
+    const category = document.getElementById('newCodeCategory').value;
+    let maxUses = parseInt(document.getElementById('newCodeMaxUses').value, 10) || 0;
+    if(maxUses > 30) maxUses = 30;
+    if(!name || !value){ alert('Code name සහ value දෙකම දාන්න.'); return; }
+    redeemCodesCache[name] = { amount: value, category, maxUses, usedCount: 0 };
+    await fsSetConfig('redeemCodes', redeemCodesCache);
+    document.getElementById('newCodeName').value = '';
+    document.getElementById('newCodeValue').value = '';
+    document.getElementById('newCodeMaxUses').value = '';
+    renderCodesTable();
+  }
+  async function deleteCode(code){
+    delete redeemCodesCache[code];
+    await fsSetConfig('redeemCodes', redeemCodesCache);
+    renderCodesTable();
+  }
+
+  function renderPricesTable(){
+    let rows = '';
+    Object.keys(packageData).forEach(cat => {
+      packageData[cat].items.forEach(p => {
+        const key = `${cat}::${p.label}`;
+        const current = priceOverridesCache[key] !== undefined ? priceOverridesCache[key] : p.price;
+        rows += `
+          <tr>
+            <td>${imgThumb(ffImageOverridesCache[key])}</td><td>${cat}</td><td>${p.label}</td><td>Rs. ${p.price}</td>
+            <td><input type="number" id="price-${key}" value="${current}"></td>
+            <td><button class="mini-btn save" onclick="savePrice('${key}')">💾 Save</button> <button class="mini-btn done" onclick="setBuiltinPkgImage('${key}')">🖼 Image</button>${ffImageOverridesCache[key] ? ` <button class="mini-btn" onclick="clearBuiltinPkgImage('${key}')">✕ img</button>` : ''}</td>
+          </tr>`;
+      });
+    });
+    document.getElementById('pricesBody').innerHTML = rows;
+  }
+  async function setBuiltinPkgImage(key){
+    const img = await pickPackageImage(); if(!img) return;
+    ffImageOverridesCache[key] = img; await fsSetConfig('ffImageOverrides', ffImageOverridesCache); renderPricesTable();
+  }
+  async function clearBuiltinPkgImage(key){
+    delete ffImageOverridesCache[key]; await fsSetConfig('ffImageOverrides', ffImageOverridesCache); renderPricesTable();
+  }
+  async function savePrice(key){
+    const val = parseInt(document.getElementById(`price-${key}`).value, 10);
+    if(!val){ alert('වැරදි price එකක්.'); return; }
+    await savePriceOverride(key, val);
+    alert('✅ Price updated!');
+  }
+
+  function renderUsersTable(){
+    document.getElementById('usersBody').innerHTML = Object.keys(usersCache).length ? Object.entries(usersCache).map(([phone,u])=>`
+      <tr><td>${u.name}</td><td>${phone}</td></tr>`).join('') : `<tr><td colspan="2" style="color:var(--muted);text-align:center;">No users yet.</td></tr>`;
+  }
+
+  function renderReviewsTable(){
+    document.getElementById('reviewsBody').innerHTML = reviewsCache.length ? reviewsCache.map((r,i)=>`
+      <tr>
+        <td>${r.name}</td><td>${r.loc}</td><td>${'★'.repeat(r.stars)}</td><td style="max-width:260px;">${r.text}</td>
+        <td><button class="mini-btn del" onclick="deleteReview(${i})">🗑</button></td>
+      </tr>`).join('') : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">No reviews yet.</td></tr>`;
+  }
+  async function deleteReview(i){
+    const reviews = reviewsCache.slice();
+    reviews.splice(i,1);
+    reviewsCache = reviews;
+    await fsSetConfig('reviews', reviewsCache);
+    renderReviewsTable();
+  }
+
+  /* stay logged in after a reload only while the admin Google account is still signed in (Firebase keeps that session) */
+  async function adminBoot(){
+    if(sessionStorage.getItem('sakindu_admin_auth') !== '1') return;
+    if(!ADMIN_REQUIRE_GOOGLE){ showDashboard(); return; }
+    try{
+      await loadScriptOnce('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js');
+      const auth = firebase.auth();
+      const user = await new Promise(res => { const off = auth.onAuthStateChanged(u => { off(); res(u); }); });
+      if(user && user.emailVerified && String(user.email || '').toLowerCase() === ADMIN_GOOGLE_EMAIL) showDashboard();
+      else sessionStorage.removeItem('sakindu_admin_auth');
+    }catch(e){ sessionStorage.removeItem('sakindu_admin_auth'); }
+  }
+  /* ---- "Uploading..." indicator for every upload / save done from the admin panel ---- */
+  (function(){
+    let pending = 0, hideTimer = null;
+    function bar(){
+      let el = document.getElementById('upBar');
+      if(!el){ el = document.createElement('div'); el.id = 'upBar'; el.className = 'up-bar'; el.setAttribute('data-noemo', ''); document.body.appendChild(el); }
+      return el;
+    }
+    function show(){ clearTimeout(hideTimer); const el = bar(); el.className = 'up-bar show'; el.innerHTML = '<span class="up-spin"></span><span>Uploading... <small>කරුණාකර රැඳී සිටින්න</small></span><i class="up-line"></i>'; }
+    function done(ok){ const el = bar(); el.className = 'up-bar show ' + (ok ? 'ok' : 'err'); el.innerHTML = ok ? '<span>✅ Uploaded successfully</span>' : '<span>❌ Upload failed</span>'; hideTimer = setTimeout(() => { el.className = 'up-bar'; }, ok ? 1600 : 3500); }
+    ['fsSetConfig', 'fsSaveImage', 'fsAddRareUid', 'fsSaveProof', 'fsMergeUser', 'fileToDataURL'].forEach(name => {
+      const f = window[name]; if(typeof f !== 'function') return;
+      window[name] = async function(){
+        pending++; show();
+        try{ const r = await f.apply(this, arguments); pending--; if(pending === 0) done(true); return r; }
+        catch(e){ pending--; done(false); throw e; }
+      };
+    });
+  })();
+  adminBoot();
+</script>
+<div id="proofViewer" onclick="if(event.target===this)closeProofViewer()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:500;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:16px;padding:16px;max-width:560px;width:100%;text-align:center;position:relative;">
+    <button onclick="closeProofViewer()" style="position:absolute;right:12px;top:8px;background:none;border:0;color:var(--text);font-size:1.3rem;cursor:pointer;">✕</button>
+    <div id="proofViewerBody"></div>
+  </div>
+</div>
+</body>
+</html>

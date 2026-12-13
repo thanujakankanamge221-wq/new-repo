@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Topup</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="liquid-glass.css">
+<script src="images.js"></script>
+<style>
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .login-box{background:var(--bg-panel);border:1px solid var(--line);border-radius:20px;padding:36px;max-width:380px;width:100%;}
+  .login-box input{width:100%;padding:13px 16px;margin-bottom:14px;border-radius:10px;
+    background:var(--bg-deep);border:1px solid var(--line);color:var(--text);font-family:'Poppins','Noto Sans Sinhala',sans-serif;font-size:1rem;}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b18">
+<meta property="og:image" content="logo.jpg">
+
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+  <div class="login-box">
+    <h2 style="margin-bottom:6px;">🔒 Admin Topup</h2>
+    <p style="color:var(--muted);margin-bottom:20px;font-size:.9rem;">Staff-only tool — place a top-up order directly, auto-approved.</p>
+    <input type="password" id="topupPass" placeholder="Password">
+    <button class="btn btn-primary btn-block" onclick="topupLogin()">Unlock</button>
+    <div id="topupLoginMsg" class="verify-status" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<div id="topupScreen" style="display:none;">
+  <header>
+    <div class="logo">Admin<span>Topup</span></div>
+    <nav class="desktop-nav">
+      <a href="#" onclick="openAuth('login');return false;" id="navAuthLink">Login</a>
+    </nav>
+  </header>
+
+  <section id="order">
+    <div class="order-panel">
+      <div class="step-label"><div class="step-num">1</div><h3>PLAYER UID</h3></div>
+      <div class="field-row">
+        <input type="text" id="uidInput" placeholder="Player ID (UID) *">
+        <button class="btn btn-primary" id="verifyBtn" onclick="verifyUID()">Verify</button>
+      </div>
+      <div id="verifyStatus" class="verify-status"></div>
+
+      <div class="step-label" style="margin-top:10px;"><div class="step-num">2</div><h3>SELECT PACKAGE</h3></div>
+      <p style="color:var(--muted);font-size:.85rem;margin-bottom:10px;">Prices ටික live site එකේම — Main Admin Panel වල Package Prices tab එකෙන් update කළොත් මෙතනත් update වේ.</p>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div id="pkgContainer"></div>
+
+      <div class="step-label" style="margin-top:26px;"><div class="step-num">3</div><h3>CUSTOMER NOTE (optional)</h3></div>
+      <div class="field-row">
+        <input type="text" id="topupNote" placeholder="e.g. customer name / phone number / reference">
+      </div>
+
+      <div class="order-total">
+        <div>Total Amount</div>
+        <div class="amount" id="totalAmount">Rs. 0</div>
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:20px;" onclick="placeAdminTopup()">✅ Submit &amp; Auto-Approve</button>
+      <div id="topupMsg" class="verify-status" style="text-align:center;margin-top:10px;"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title" style="font-size:1.2rem;">Recent Admin Topups</h2>
+    <div class="order-list" id="topupHistoryList"></div>
+  </section>
+
+  <section style="border-top:1px solid var(--line);margin-top:20px;">
+    <h2 class="section-title" style="font-size:1.2rem;">👤 Customer Account</h2>
+    <p class="section-sub">Login කරලා Wallet Balance, Order History, Recharge History බලන්න</p>
+    <div class="wallet-grid">
+      <div class="wallet-card">
+        <h3>Wallet Balance</h3>
+        <p>ඔබේ current balance එක</p>
+        <div class="balance-tag" id="walletBalance">Rs. 0</div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 14px;">🕓 My Orders</h3>
+    <div class="order-list" id="orderList"></div>
+
+    <h3 style="margin:30px 0 14px;">💳 Recharge History</h3>
+    <div class="order-list" id="rechargeHistoryList"></div>
+  </section>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authOverlay">
+  <div class="modal">
+    <button class="close-x" onclick="closeAuth()">✕</button>
+    <h3 id="authTitle">Login</h3>
+    <p class="modal-sub" id="authSub">ඔබේ account එකට login වෙන්න</p>
+    <input type="text" id="authName" placeholder="Name" style="display:none;">
+    <div id="authAvatarRow" style="display:none;text-align:center;margin-bottom:14px;">
+      <div id="authAvatarPreview" style="width:70px;height:70px;border-radius:50%;background:var(--bg-panel-2);border:1px solid var(--line);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;overflow:hidden;">👤</div>
+      <input type="file" id="authAvatarFile" accept="image/*" style="display:none;" onchange="previewAuthAvatar()">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('authAvatarFile').click()">📷 Profile Image (optional)</button>
+    </div>
+    <input type="email" id="authEmail" placeholder="Email Address" style="display:none;">
+    <input type="text" id="authPhone" placeholder="Phone Number">
+    <input type="password" id="authPass" placeholder="Password">
+    <button class="btn btn-primary btn-block" onclick="submitAuth()">Continue</button>
+    <div id="authMsg" class="verify-status"></div>
+    <div class="modal-switch" id="authSwitch">Account එකක් නැද්ද? <a href="#" onclick="toggleAuthMode();return false;">Sign Up</a></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+<script>
+  const TOPUP_PASSWORD = 'tzrPSPm4u6D6';
+
+  function topupLogin(){
+    const p = document.getElementById('topupPass').value;
+    const msg = document.getElementById('topupLoginMsg');
+    if(p === TOPUP_PASSWORD){
+      sessionStorage.setItem('sakindu_admintopup_auth', '1');
+      showTopupScreen();
+    } else {
+      msg.textContent = '❌ Wrong password.';
+    }
+  }
+  function showTopupScreen(){
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('topupScreen').style.display = 'block';
+    refreshOrdersCache().then(renderTopupHistory);
+  }
+
+  async function placeAdminTopup(){
+    const uid = document.getElementById('uidInput').value.trim();
+    const note = document.getElementById('topupNote').value.trim();
+    const msg = document.getElementById('topupMsg');
+    if(!uid){ alert('UID එක දාන්න.'); return; }
+    if(!uidVerified){ alert('UID එක verify කරන්න.'); return; }
+    if(!selectedPkg){ alert('Package එකක් තෝරන්න.'); return; }
+
+    await saveOrder({
+      id: Date.now(),
+      uid, player: verifiedPlayerName, package: selectedPkg.label, amount: selectedPkg.price,
+      payment: 'Admin Topup' + (note ? ' · ' + note : ''), status: 'Approved',
+      date: new Date().toLocaleString()
+    });
+    msg.innerHTML = '✅ Order placed & auto-approved!';
+    msg.className = 'verify-status ok';
+    document.getElementById('uidInput').value = '';
+    document.getElementById('topupNote').value = '';
+    document.getElementById('verifyStatus').innerHTML = '';
+    document.getElementById('totalAmount').textContent = 'Rs. 0';
+    document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+    selectedPkg = null; uidVerified = false; verifiedPlayerName = '';
+    renderTopupHistory();
+  }
+
+  function renderTopupHistory(){
+    const list = document.getElementById('topupHistoryList');
+    const orders = ordersCache
+      .filter(o => (o.payment||'').startsWith('Admin Topup')).slice(0, 10);
+    list.innerHTML = orders.length ? orders.map(o => `
+      <div class="order-row">
+        <div><div><strong>${o.package}</strong> — UID: ${o.uid}${o.player ? ' (' + o.player + ')' : ''}</div>
+        <div class="oid">${o.date} · ${o.payment}</div></div>
+        <div style="color:var(--gold);font-weight:700;">Rs. ${o.amount}</div>
+      </div>`).join('') : '<div class="empty-state">No admin topups yet.</div>';
+  }
+
+  if(sessionStorage.getItem('sakindu_admintopup_auth') === '1'){ showTopupScreen(); }
+</script>
+</body>
+</html>

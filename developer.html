@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakindu Daham | Website Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#f5f5f5; --muted:#8a8a8a; --line:#2a2a2a; --accent:#5b8cff; --bg:#060606;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;}
+  a{text-decoration:none;color:inherit;}
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:24px 6%;border-bottom:1px solid var(--line);
+  }
+  .brand{font-weight:900;font-size:1.1rem;letter-spacing:.5px;}
+  .brand-sub{font-size:.72rem;color:var(--muted);font-weight:500;}
+  nav{display:flex;gap:28px;font-weight:600;font-size:.85rem;letter-spacing:1px;}
+  nav a:hover{color:var(--accent);}
+  .header-right{display:flex;align-items:center;gap:16px;}
+  .social-ic{
+    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:.95rem;
+  }
+  .hire-btn{
+    background:#fff;color:#000;padding:10px 20px;border-radius:30px;
+    font-weight:700;font-size:.85rem;
+  }
+  @media(max-width:700px){ nav{display:none;} }
+
+  .status-badge{
+    display:flex;align-items:center;gap:8px;width:fit-content;margin:28px auto 0;
+    border:1px solid var(--line);border-radius:30px;padding:8px 16px;font-size:.8rem;color:var(--muted);font-weight:600;
+  }
+  .status-dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  .hero-big{text-align:center;padding:30px 5% 10px;}
+  .hero-big h1{
+    font-size:clamp(2.6rem,10vw,6.5rem);font-weight:900;line-height:0.95;letter-spacing:-2px;color:#fff;
+  }
+  .hero-big .deco{
+    display:block;font-size:1.4rem;color:var(--accent);font-weight:700;margin:4px 0;letter-spacing:4px;
+  }
+
+  .marquee-wrap{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:30px;}
+  .marquee{
+    display:flex;white-space:nowrap;animation:scroll 28s linear infinite;
+    font-size:.85rem;font-weight:700;letter-spacing:1px;color:var(--muted);padding:14px 0;
+  }
+  .marquee span{padding:0 14px;}
+  @keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  .about-section{max-width:720px;margin:60px auto;padding:0 6%;text-align:center;}
+  .about-section p{color:var(--muted);font-size:1.05rem;line-height:1.7;}
+
+  .cta-section{text-align:center;padding:40px 6% 70px;}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+  .btn-big{padding:15px 32px;border-radius:30px;font-weight:700;font-size:.95rem;}
+  .btn-light{background:#fff;color:#000;}
+  .btn-whatsapp{background:#25D366;color:#fff;}
+  .btn-telegram{background:#2AABEE;color:#fff;}
+
+  .skills-grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:640px;margin:26px auto 0;}
+  .skill-chip{border:1px solid var(--line);padding:8px 16px;border-radius:20px;font-size:.8rem;color:var(--ink);font-weight:600;}
+
+  footer{text-align:center;padding:26px 6%;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;}
+  footer a{color:var(--accent);font-weight:700;}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b18">
+<meta property="og:image" content="logo.jpg">
+
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="stylesheet" href="liquid-glass.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="brand">SAKINDU DAHAM</div>
+    <div class="brand-sub">Website Developer · Sri Lanka</div>
+  </div>
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="index.html">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <div class="header-right">
+    <a href="https://wa.me/94760627795" target="_blank" class="social-ic">💬</a>
+    <a href="https://t.me/Sakindu_Store" target="_blank" class="social-ic">✈️</a>
+    <a href="https://wa.me/94760627795?text=Hi%20Sakindu%2C%20I%27d%20like%20to%20hire%20you%20for%20a%20website%20project" target="_blank" class="hire-btn">Hire me</a>
+  </div>
+</header>
+
+<div class="status-badge" style="display:flex;">
+  <span class="status-dot"></span> Available for freelance work
+</div>
+
+<div class="hero-big">
+  <h1>WEBSITE</h1>
+  <span class="deco">✦ ✦ ✦</span>
+  <h1>DEVELOPER</h1>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>HTML</span><span>//</span><span>CSS</span><span>//</span><span>JAVASCRIPT</span><span>//</span><span>UI/UX DESIGN</span><span>//</span><span>FIGMA</span><span>//</span><span>RESPONSIVE DESIGN</span><span>//</span><span>TOP-UP STORE SYSTEMS</span><span>//</span><span>ADMIN DASHBOARDS</span><span>//</span><span>PHP</span><span>//</span><span>MYSQL</span><span>//</span><span>REACT.JS</span><span>//</span><span>GIT</span><span>//</span>
+    <span>HTML</span><span>//</span><span>CSS</span><span>//</span><span>JAVASCRIPT</span><span>//</span><span>UI/UX DESIGN</span><span>//</span><span>FIGMA</span><span>//</span><span>RESPONSIVE DESIGN</span><span>//</span><span>TOP-UP STORE SYSTEMS</span><span>//</span><span>ADMIN DASHBOARDS</span><span>//</span><span>PHP</span><span>//</span><span>MYSQL</span><span>//</span><span>REACT.JS</span><span>//</span><span>GIT</span><span>//</span>
+  </div>
+</div>
+
+<div class="about-section" id="about">
+  <p>I design, build, and maintain SakinduStore end to end. Static sites, top-up stores, admin dashboards, UI/UX design — if you need a website like this for your own business, let's talk.</p>
+  <div class="skills-grid">
+    <div class="skill-chip">HTML / CSS / JS</div>
+    <div class="skill-chip">UI/UX Design</div>
+    <div class="skill-chip">Top-up Store Systems</div>
+    <div class="skill-chip">Admin Dashboards</div>
+    <div class="skill-chip">Responsive Design</div>
+  </div>
+</div>
+
+<div class="cta-section" id="contact">
+  <div style="font-weight:900;font-size:1.3rem;color:#fff;">Let's build something great.</div>
+  <div class="cta-row">
+    <a href="https://wa.me/94760627795?text=Hi%20Sakindu%2C%20I%27d%20like%20to%20hire%20you%20for%20a%20website%20project" target="_blank" class="btn-big btn-light">🚀 Hire Me</a>
+    <a href="https://wa.me/94760627795" target="_blank" class="btn-big btn-whatsapp">💬 WhatsApp</a>
+    <a href="https://t.me/Sakindu_Store" target="_blank" class="btn-big btn-telegram">✈️ Telegram</a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Sakindu Daham. Built &amp; maintained by <a href="index.html">SakinduStore</a>.
+</footer>
+
+</body>
+</html>

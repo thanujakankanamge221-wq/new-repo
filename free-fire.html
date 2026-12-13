@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Fire Top Up | SakinduStore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="liquid-glass.css">
+<script src="images.js" defer></script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070b18">
+<meta property="og:image" content="logo.jpg">
+
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Sakindu<span>Store</span></a>
+  <nav class="desktop-nav">
+    <a href="index.html">Home</a>
+    <a href="index.html#games">Games</a>
+    <a href="index.html#orders">Orders</a>
+  </nav>
+  <button class="hamburger" onclick="openSidebar()"><span></span><span></span><span></span></button>
+</header>
+
+<div class="store-lock-overlay" id="storeLockOverlay">
+  <div class="lock-ic">🛠️</div>
+  <h1>Admin Maintenancing Website</h1>
+  <p>We are currently performing scheduled maintenance on SakinduStore. The site will be back online shortly. Thank you for your patience.</p>
+  <a href="https://wa.me/94760627795" target="_blank" class="btn btn-primary">Contact us on WhatsApp</a>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-head">
+    <div class="logo">Sakindu<span>Store</span></div>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <a class="sidebar-item" href="index.html"><span class="ic">🏠</span> Home</a>
+  <a class="sidebar-item active" href="index.html#games"><span class="ic">🎮</span> Games</a>
+  <a class="sidebar-item" href="index.html#wallet"><span class="ic">💼</span> Wallet</a>
+  <a class="sidebar-item" href="index.html#orders"><span class="ic">🕓</span> Orders</a>
+  <a class="sidebar-item" href="index.html#reviews"><span class="ic">⭐</span> Reviews</a>
+</div>
+
+<section class="hero-mini">
+  <img id="heroIcon" alt="Free Fire" style="width:110px;height:110px;object-fit:cover;border-radius:24px;margin:0 auto 16px;display:block;">
+  <script>window.addEventListener('DOMContentLoaded', function(){ document.getElementById('heroIcon').src = typeof IMG_FREEFIRE!=='undefined' ? IMG_FREEFIRE : ''; });</script>
+  <h1>Free Fire Top Up</h1>
+  <p>Account info එක දාලා package එකක් තෝරන්න — seconds ගාණකින් diamonds ඔබේ account එකට.</p>
+</section>
+
+<section id="order">
+  <div class="order-panel">
+    <div class="step-label"><div class="step-num">1</div><h3>SELECT REGION</h3></div>
+    <select id="ffRegionSelect" onchange="onFFRegionChange()" style="display:none;"></select>
+    <button type="button" class="region-pick" onclick="openRegionModal()">
+      <span class="rp-flags" id="ffRegionFlags"></span>
+      <span class="rp-name" id="ffRegionLabel">SG/MY/LK</span>
+      <span class="rp-change">Change ▾</span>
+    </button>
+    <div class="ff-region-note" id="ffRegionNote" style="display:none;">🔥 <strong>50% BONUS</strong> — මේ region එකේ Packages පහළින්.</div>
+    <div id="ffRegionComingSoonMsg" class="verify-status" style="display:none;margin-bottom:14px;">
+      ⚠️ මේ Region එකේ Packages/Prices තවම setup කරලා නැහැ — Coming Soon! SG/MY/LK region එකෙන් order කරන්න, හෝ පසුව try කරන්න.
+    </div>
+    <div class="step-label"><div class="step-num">2</div><h3>ENTER ACCOUNT INFO</h3></div>
+    <div class="field-row">
+      <input type="text" id="uidInput" placeholder="Player ID (UID) *" inputmode="numeric" oninput="onUidInput()">
+    <div class="saved-uids" id="savedUids"></div>
+      <button class="btn btn-primary" id="verifyBtn" onclick="verifyUID()">Verify</button>
+    </div>
+    <div id="verifyStatus" class="verify-status"></div>
+    <div class="field-row">
+      <input type="text" id="waInput" placeholder="WhatsApp Number (Optional)">
+    </div>
+
+    <div class="step-label" style="margin-top:10px;"><div class="step-num">3</div><h3>SELECT PACKAGE</h3></div>
+    <div class="cat-tabs" id="catTabs"></div>
+    <div id="pkgContainer"></div>
+
+    <div class="cart-hint">🛒 Package එකේ <b>＋</b> ඔබලා quantity තෝරන්න → පහළ <b>MY CART</b> button එකෙන් <b>Secure Checkout</b> කරන්න (Wallet හෝ Sakindu Coins).</div>
+    <div id="legacyPay" style="display:none;"><div class="step-label" style="margin-top:26px;"><div class="step-num">4</div><h3>PAYMENT WALLET</h3></div>
+    <div class="pay-wallets" id="payWallets"></div>
+    <div class="wb-short" id="walletShortHint" style="display:none;margin-top:10px;"></div>
+    <div class="wb-note">Order එක Wallet එකෙන් පමණක් pay කළ හැක.</div>
+
+    <div class="qty-row" id="qtyRow"></div>
+    <div class="order-total">
+      <div>Total Amount</div>
+      <div class="amount" id="totalAmount">Rs. 0</div>
+    </div>
+    <div class="fee-line" id="feeLine" style="display:none;"></div>
+
+    <button class="btn btn-primary btn-block" id="placeOrderBtn" style="margin-top:20px;" onclick="placeOrder()">Pay &amp; Order</button>
+    <div id="orderMsg" class="verify-status" style="text-align:center;margin-top:10px;"></div></div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-disclaimer"><strong>Disclaimer:</strong> Sakindu Topup is an independent third-party digital service provider and is not affiliated with, endorsed by, or sponsored by any game developers or publishers. All product names, logos, and brands are property of their respective owners.</p>
+  <div class="footer-bottom">
+    <div>&copy; 2026 SakinduStore. All rights reserved.</div>
+    <div style="margin-top:8px;">Developed By <a href="developer.html" class="footer-dev-link">Sakindu Daham</a></div>
+  </div>
+</footer>
+
+<a href="https://wa.me/94760627795" target="_blank" class="wa-float">💬</a>
+
+
+<!-- REGION PICKER -->
+<div class="region-overlay" id="regionOverlay" onclick="if(event.target===this)closeRegionModal()">
+  <div class="region-modal">
+    <div class="region-head">
+      <div>
+        <div class="region-kicker">CHOOSE YOUR REGION</div>
+        <h2>FREE FIRE</h2>
+      </div>
+      <button class="region-x" onclick="closeRegionModal()" aria-label="Close">✕</button>
+    </div>
+    <p class="region-sub">Select the region connected to your game account.</p>
+    <div class="region-grid" id="regionGrid"></div>
+    <a class="region-foot" href="#" onclick="closeRegionModal();return false;">VIEW THE GENERAL GAME PAGE</a>
+  </div>
+</div>
+
+<script>
+function flagEmoji(c){ return c.toUpperCase().replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0))); }
+function regionFlagsHtml(r){
+  if(r.flags) return r.flags.map(c => `<img src="https://flagcdn.com/w80/${c}.png" alt="${c.toUpperCase()}" loading="lazy" onerror="this.outerHTML='<span class=r-icon>'+flagEmoji('${c}')+'</span>'">`).join('');
+  return `<span class="r-icon">${r.icon}</span>`;
+}
+function currentRegion(){ return document.getElementById('ffRegionSelect').value; }
+function renderRegionGrid(){
+  const cur = currentRegion();
+  document.getElementById('regionGrid').innerHTML = FF_REGIONS.map(r => `
+    <button type="button" class="region-card ${r.value === cur ? 'selected' : ''}" onclick="pickRegion('${r.value.replace(/'/g, "\\'")}')">
+      <div class="r-flags">${regionFlagsHtml(r)}</div>
+      <div class="r-name">${r.label}</div>
+      ${r.recommended ? '<div class="r-badge">RECOMMENDED</div>' : ''}
+      ${r.bonus ? `<div class="r-bonus">🔥 ${r.bonus}</div>` : ''}
+      ${(!r.recommended && !isFFRegionAvailable(r.value)) ? '<div class="r-soon">COMING SOON</div>' : ''}
+    </button>`).join('');
+}
+function updateRegionButton(){
+  const r = FF_REGIONS.find(x => x.value === currentRegion()) || FF_REGIONS[0];
+  document.getElementById('ffRegionLabel').textContent = r.label;
+  document.getElementById('ffRegionFlags').innerHTML = regionFlagsHtml(r);
+}
+function pickRegion(v){
+  document.getElementById('ffRegionSelect').value = v;
+  sessionStorage.setItem('ff_region', v);
+  onFFRegionChange();
+  updateRegionButton();
+  closeRegionModal();
+}
+function openRegionModal(){ renderRegionGrid(); document.getElementById('regionOverlay').classList.add('show'); }
+function closeRegionModal(){
+  document.getElementById('regionOverlay').classList.remove('show');
+  sessionStorage.setItem('ff_region_seen', '1');
+}
+window.addEventListener('DOMContentLoaded', function initRegion(){
+  const sel = document.getElementById('ffRegionSelect');
+  sel.innerHTML = FF_REGIONS.map(r => `<option value="${r.value}">${r.label}</option>`).join('');
+  const saved = sessionStorage.getItem('ff_region');
+  sel.value = FF_REGIONS.some(r => r.value === saved) ? saved : 'SG/MY/LK';
+  updateRegionButton();
+  onFFRegionChange();
+  renderSavedUids(); applyBuyAgainParams();
+  if(!sessionStorage.getItem('ff_region_seen')) openRegionModal();   // ask once per visit, like the region picker on other top-up sites
+});
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js" defer></script>
+<script src="firebase-init.js" defer></script>
+<script src="db.js" defer></script>
+<script src="player-info.js" defer></script>
+<script src="app.js" defer></script>
+<script>window.addEventListener('DOMContentLoaded', function(){ setTimeout(onFFRegionChange, 300); });</script>
+</body>
+</html>
